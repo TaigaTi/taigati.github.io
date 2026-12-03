@@ -63,24 +63,80 @@ const designs = [
         },
     },
     {
-        id: 10,
-        title: "Gov.bb Forms",
-        shortDescription: "A design adapter for government forms, and a Chrome extension that fills test forms in seconds",
-        longDescription: ["A design adapter that let government forms render in any design system, and the testing tool I built to check it."],
+        id: 11,
+        title: "Form Filler",
+        shortDescription: "A Chrome extension that fills government test forms in seconds",
+        longDescription: ["A Chrome extension I built to fill Government of Barbados forms with realistic test data in seconds instead of minutes."],
         cardImage: "assets/designs/govbb-forms/govbb-forms-hairdresser-licence.webp",
         images: [
             "assets/designs/govbb-forms/govbb-forms-hairdresser-licence.webp",
+        ],
+        prototype: "",
+        tags: ["TypeScript", "Chrome Extension", "Testing"],
+        caseStudy: {
+            facts: [
+                { label: "Role", value: "Developer" },
+                { label: "Timeline", value: "May to September 2026" },
+                { label: "Tools", value: "TypeScript, Vite, Vitest, Faker" },
+                { label: "Team", value: "Solo project, used by the GovTech forms team" },
+            ],
+            sections: [
+                {
+                    title: "The problem",
+                    paragraphs: [
+                        "Testing a government form by hand took 3 to 5 minutes per page. While I was building the design adapter for the Gov.bb forms platform, I needed to check every form after each change, and filling them in by hand didn't scale.",
+                    ],
+                },
+                {
+                    title: "How it works",
+                    paragraphs: [
+                        "Form Filler is a Chrome extension that fills a whole form in 10 to 30 seconds per page, from a toolbar button or a keyboard shortcut.",
+                        "It reads each field's label and generates realistic Barbadian data, like 1-246 phone numbers, BB postcodes, national ID numbers and NIS numbers. It handles split day, month and year date fields, reuses the same email for confirm email fields, and respects each field's length and pattern rules. If a form still shows a validation error after filling, it reads the error and fixes the value.",
+                    ],
+                },
+                {
+                    title: "Testing the error states",
+                    paragraphs: [
+                        "Filling a form correctly only tests half of it. Test validation mode fills fields with data that should fail, one rule at a time: wrong format, too short, too long, out of range, then empty. That way you can check every error message a form can show.",
+                    ],
+                },
+                {
+                    title: "Keeping it safe",
+                    paragraphs: [
+                        "My first version used AI for fields it didn't recognise. It rarely helped, and a key bundled in the extension could be pulled out by anyone who installed it. I removed it, and now all data is generated on the device with no network requests.",
+                        "I also limited it to gov.bb sites, and made phone numbers pass the same validator the forms use, not just look right.",
+                    ],
+                },
+                {
+                    title: "Outcome",
+                    paragraphs: [
+                        "Form Filler outlived the project it was built for. The team still uses it for testing and stakeholder demos, and it has made both much faster.",
+                    ],
+                },
+            ],
+            links: [
+                { label: "View on GitHub", url: "https://github.com/govtech-bb/Form-Filler" },
+            ],
+        },
+    },
+    {
+        id: 10,
+        title: "Gov.bb Forms Design Adapter",
+        shortDescription: "A design adapter that let government forms render in any design system",
+        longDescription: ["A design adapter that let the Government of Barbados forms platform render in any agency's design system."],
+        cardImage: "assets/designs/govbb-forms/govbb-forms-environmental-health.webp",
+        images: [
             "assets/designs/govbb-forms/govbb-forms-environmental-health.webp",
             "assets/designs/govbb-forms/govbb-forms.webp",
         ],
         prototype: "",
-        tags: ["TypeScript", "CSS", "Chrome Extension"],
+        tags: ["TypeScript", "CSS", "Design Systems"],
         caseStudy: {
             facts: [
                 { label: "Role", value: "Frontend developer" },
-                { label: "Timeline", value: "April to June 2026" },
-                { label: "Tools", value: "TypeScript, React, CSS Modules, Vite, Vitest" },
-                { label: "Team", value: "GovTech forms team. Form Filler was a solo project." },
+                { label: "Timeline", value: "April to May 2026" },
+                { label: "Tools", value: "TypeScript, React, CSS Modules" },
+                { label: "Team", value: "GovTech forms team" },
             ],
             sections: [
                 {
@@ -97,25 +153,20 @@ const designs = [
                     ],
                 },
                 {
-                    title: "Form Filler",
+                    title: "Testing it",
                     paragraphs: [
-                        "Testing by hand took 3 to 5 minutes per page, and I needed to check every form after each change. So I built Form Filler, a Chrome extension that fills a whole form in 10 to 30 seconds per page.",
-                        "It reads each field's label and generates realistic Barbadian data, like 1-246 phone numbers, BB postcodes and national ID numbers. It handles split day, month and year date fields, and reuses the same email for confirm email fields. A test validation mode fills fields with data that should fail, one rule at a time, so you can check every error message.",
-                        "My first version used AI for fields it didn't recognise. It rarely helped, and a key bundled in the extension could be pulled out by anyone who installed it. I removed it and kept everything local. I also limited it to gov.bb sites, and made phone numbers pass the same validator the forms use, not just look right.",
+                        "Every change to the renderer meant checking every form again, and testing by hand took 3 to 5 minutes per page. So I built Form Filler, a Chrome extension that fills a form in 10 to 30 seconds per page. It has its own case study.",
                     ],
-                    image: "assets/designs/govbb-forms/govbb-forms-hairdresser-licence.webp",
-                    imageAlt: "The first page of the live hairdresser licence form on forms.alpha.gov.bb, asking for name, national ID number and address",
                 },
                 {
                     title: "Outcome",
                     paragraphs: [
                         "The adapter worked, but it was shelved when the team stopped prioritising the digital public good direction. It could still be useful if that work is picked back up.",
-                        "Form Filler outlived it. The team still uses it for testing and stakeholder demos, and it has made both much faster. I also raised test coverage of the forms and backend services to about 95%, with minimum thresholds in CI so that coverage can't quietly slip.",
+                        "I also raised test coverage of the forms and backend services to about 95%, with minimum thresholds in CI so that coverage can't quietly slip.",
                     ],
                 },
             ],
             links: [
-                { label: "View Form Filler on GitHub", url: "https://github.com/govtech-bb/Form-Filler" },
                 { label: "Read the adapter docs", url: "https://github.com/govtech-bb/gov-bb/blob/9e05298dd7212b6a067fb587e740087fd9e5a6e5/apps/forms/docs/DesignSystem.md" },
             ],
         },
