@@ -20,11 +20,11 @@ function DesignDetails() {
         return <Error />
     }
 
-    if (design.caseStudy) {
+    if (design.caseStudy || design.type === "project") {
         return <CaseStudyPage design={design} />
     }
 
-    // Designs and projects without a case study keep the original centred layout.
+    // Designs without a case study keep the original centred layout.
     return (
         <div className="design-details flex flex-col items-center pt-10 md:pt-0 px-5 md:px-10 min-h-[80vh]">
             <div className="flex flex-col items-center p-5 md:p-8 md:px-10 rounded-xl min-w-[90%]">
@@ -41,7 +41,7 @@ function DesignDetails() {
                 {design.links?.length > 0 && <CaseStudyLinks links={design.links} className="mb-8" />}
 
                 <Gallery
-                    images={design.images ?? [design.image]}
+                    images={imagesOf(design)}
                     title={design.title}
                     className="w-[90vw]"
                     swiperClassName="h-[50vh] md:h-[70vh]"
@@ -50,6 +50,9 @@ function DesignDetails() {
         </div>
     )
 }
+
+// Work without its own images list shows its cover image.
+const imagesOf = (item) => item.images ?? [item.image]
 
 // "2024-03" or "2021" -> "March 2024" or "2021".
 function formatMonth(date) {
@@ -69,10 +72,21 @@ function formatDates({ startDate, endDate }) {
     return `${start} to ${end}`
 }
 
+// Facts for a project that has no written case study yet. Role and team show once they're filled in.
+function projectFacts(project) {
+    return [
+        project.role && { label: "Role", value: project.role },
+        project.startDate && { label: "Timeline", value: formatDates(project) },
+        project.tags?.length > 0 && { label: "Tools", value: project.tags.join(", ") },
+        project.team && { label: "Team", value: project.team },
+    ].filter(Boolean)
+}
+
 // A case study reads like an article: one centred reading column for the title, links,
 // facts and story, with the gallery allowed to run a little wider.
 function CaseStudyPage({ design }) {
-    const { facts = [], sections = [], links = [] } = design.caseStudy
+    // A project's written case study can add sections without restating its facts and links.
+    const { sections = [], facts = projectFacts(design), links = design.links ?? [] } = design.caseStudy ?? {}
     const summary = [].concat(design.longDescription).join(" ")
 
     return (
@@ -84,7 +98,7 @@ function CaseStudyPage({ design }) {
 
             <div className="mt-8 md:mt-5">
                 <Gallery
-                    images={design.images}
+                    images={imagesOf(design)}
                     title={design.title}
                     className="w-full"
                     swiperClassName="h-[min(45vh,340px)] md:h-[min(56vh,500px)]"
@@ -105,30 +119,32 @@ function CaseStudyPage({ design }) {
                     </dl>
                 )}
 
-                <div className="case-study-story">
-                    {sections.map((section) => (
-                        <section key={section.title}>
-                            <h2>{section.title}</h2>
-                            {section.paragraphs.map((paragraph, index) => (
-                                <p key={index}>{paragraph}</p>
-                            ))}
-                            {/* Optional link to another page on the site, e.g. a related case study. */}
-                            {section.link && (
-                                <p><Link className="case-study-inline-link" to={section.link.to}>{section.link.label}</Link></p>
-                            )}
-                            {section.image && (
-                                <ZoomableImage
-                                    src={section.image}
-                                    alt={section.imageAlt || design.title}
-                                    loading="lazy"
-                                />
-                            )}
-                        </section>
-                    ))}
-                </div>
+                {sections.length > 0 && (
+                    <div className="case-study-story">
+                        {sections.map((section) => (
+                            <section key={section.title}>
+                                <h2>{section.title}</h2>
+                                {section.paragraphs.map((paragraph, index) => (
+                                    <p key={index}>{paragraph}</p>
+                                ))}
+                                {/* Optional link to another page on the site, e.g. a related case study. */}
+                                {section.link && (
+                                    <p><Link className="case-study-inline-link" to={section.link.to}>{section.link.label}</Link></p>
+                                )}
+                                {section.image && (
+                                    <ZoomableImage
+                                        src={section.image}
+                                        alt={section.imageAlt || design.title}
+                                        loading="lazy"
+                                    />
+                                )}
+                            </section>
+                        ))}
+                    </div>
+                )}
 
-                {/* The top links have scrolled away by the end, so offer them again. */}
-                {links.length > 0 && <CaseStudyLinks links={links} className="mt-14" />}
+                {/* The top links have scrolled away by the end of a story, so offer them again. */}
+                {links.length > 0 && sections.length > 0 && <CaseStudyLinks links={links} className="mt-14" />}
             </div>
         </article>
     )

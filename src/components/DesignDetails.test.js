@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import DesignDetails from './DesignDetails';
 import work from '../data/work';
@@ -13,11 +13,74 @@ window.matchMedia = () => ({ matches: false });
 
 const projects = work.filter((item) => item.type === 'project');
 
-test.each(projects.map((item) => [item.title, item]))('project "%s" has its own page', (_title, item) => {
+function renderPage(item) {
   window.history.pushState({}, '', `/#/work/${item.id}`);
   render(<MemoryRouter><DesignDetails /></MemoryRouter>);
+}
+
+function fact(label) {
+  const term = screen.queryByText(label, { selector: 'dt' });
+  return term && term.nextElementSibling.textContent;
+}
+
+test.each(projects.map((item) => [item.title, item]))('project "%s" has a case-study page', (_title, item) => {
+  renderPage(item);
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(item.title);
+  expect(screen.getByRole('article')).toBeInTheDocument();
+  expect(fact('Timeline')).toBeTruthy();
+  expect(fact('Tools')).toBe(item.tags.join(', '));
   item.links.forEach((link) => {
-    expect(screen.getByRole('link', { name: new RegExp(link.label) })).toHaveAttribute('href', link.url);
+    expect(screen.getByRole('link', { name: `${link.label} (opens in a new tab)` })).toHaveAttribute('href', link.url);
   });
+});
+
+// Renders a page for a copy of an existing project with the given fields changed.
+function renderProjectWith(fields) {
+  const original = projects[0];
+  const index = work.indexOf(original);
+  const project = { ...original, ...fields };
+  work[index] = project;
+  try {
+    renderPage(project);
+  } finally {
+    work[index] = original;
+  }
+}
+
+function factLabels() {
+  return within(screen.getByRole('article')).queryAllByText(/./, { selector: 'dt' }).map((term) => term.textContent);
+}
+
+test('a project without role or team shows only its timeline and tools', () => {
+  renderProjectWith({ role: undefined, team: undefined, startDate: '2024-03', endDate: '2024-07', tags: ['React', 'Node.js'] });
+  expect(factLabels()).toEqual(['Timeline', 'Tools']);
+  expect(fact('Timeline')).toBe('March to July 2024');
+  expect(fact('Tools')).toBe('React, Node.js');
+});
+
+test('a project shows its role and team when set', () => {
+  renderProjectWith({ role: 'Solo developer', team: 'Solo' });
+  expect(factLabels()).toEqual(['Role', 'Timeline', 'Tools', 'Team']);
+  expect(fact('Role')).toBe('Solo developer');
+  expect(fact('Team')).toBe('Solo');
+});
+
+test('a project without dates or tags leaves those facts out', () => {
+  renderProjectWith({ startDate: undefined, endDate: undefined, tags: [] });
+  expect(factLabels()).toEqual([]);
+});
+
+test('a project whose case study only adds sections keeps its facts and links', () => {
+  const link = projects[0].links[0];
+  renderProjectWith({ caseStudy: { sections: [{ title: 'The problem', paragraphs: ['Why it was built.'] }] } });
+  expect(screen.getByRole('heading', { level: 2, name: 'The problem' })).toBeInTheDocument();
+  expect(factLabels()).toContain('Timeline');
+  expect(screen.getAllByRole('link', { name: `${link.label} (opens in a new tab)` })).toHaveLength(2);
+});
+
+test('case studies with a story repeat their links at the end', () => {
+  const caseStudy = work.find((item) => item.caseStudy?.sections?.length && item.caseStudy.links?.length);
+  renderPage(caseStudy);
+  const link = caseStudy.caseStudy.links[0];
+  expect(screen.getAllByRole('link', { name: `${link.label} (opens in a new tab)` })).toHaveLength(2);
 });
