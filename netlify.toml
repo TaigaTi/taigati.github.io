@@ -1,0 +1,19 @@
+# Netlify is used only for PR deploy previews.
+# Production is built and deployed to GitHub Pages by .github/workflows/deploy.yml.
+
+[build]
+  command = "npm run build"
+  publish = "build"
+  # Exit 0 skips the build, so pushes to main never deploy on Netlify.
+  ignore = '[ "$CONTEXT" = "production" ] || [ "$BRANCH" = "main" ]'
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Match GitHub Actions: CRA treats lint warnings as errors when CI is set.
+  CI = "true"
+
+# Keep previews out of search results.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
