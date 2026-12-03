@@ -1,7 +1,8 @@
 // Everything on the Work page, in the order it appears there: case studies, then projects, then designs.
 //
-// Every card opens its own page at /work/<id>. An entry with a caseStudy gets the article layout; the rest get
-// the gallery, showing images or, without them, the cover image.
+// Every card opens its own page at /work/<id>. Entries with a caseStudy, and all projects, get the article layout;
+// designs without one get the gallery. Pages show images or, without them, the cover image.
+// A project without a caseStudy lists its dates and tags as facts, plus optional role and team ("Solo", "Team of 4").
 // type ("case-study", "design" or "project") drives the Case studies filter on the Work page.
 // categories drive the Engineering and Design filters on the Work page.
 // startDate and endDate ("2026-06" or "2021") order the home page's latest work; leave out endDate while it's ongoing.
