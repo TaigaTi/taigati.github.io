@@ -19,7 +19,7 @@ function DesignDetails() {
 
     // Gallery-only designs keep their original centred layout.
     return (
-        <div className="design-details flex flex-col items-center pt-10 md:pt-0 px-5 md:px-8 md:px-10 min-h-[80vh]">
+        <div className="design-details flex flex-col items-center pt-10 md:pt-0 px-5 md:px-10 min-h-[80vh]">
             <div className="flex flex-col items-center p-5 md:p-8 md:px-10 rounded-xl min-w-[90%]">
                 <h1 className="text-3xl">{design.title}</h1>
 
@@ -41,12 +41,12 @@ function CaseStudyPage({ design }) {
 
     return (
         <article className="case-study w-full max-w-5xl mx-auto px-5 md:px-10 pt-10 md:pt-8 pb-24 text-start">
-            <header className="case-study-column">
+            <header className="case-study-column text-center">
                 <h1 className="case-study-title">{design.title}</h1>
                 <p className="case-study-lede">{summary}</p>
             </header>
 
-            <div className="mt-8 md:mt-10">
+            <div className="mt-8 md:mt-5">
                 <Gallery
                     images={design.images}
                     title={design.title}

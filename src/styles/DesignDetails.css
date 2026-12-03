@@ -22,16 +22,16 @@
 }
 
 .case-study-title {
-    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-size: clamp(1.875rem, 3.2vw, 2.5rem);
     font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
 }
 
 .case-study-lede {
-    margin-top: 1rem;
+    margin: 0.75rem auto 0;
     max-width: 60ch;
-    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
     line-height: 1.6;
     color: var(--cs-mist);
 }
@@ -120,7 +120,7 @@
 }
 
 .case-study-story h2 {
-    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
     font-weight: 600;
     line-height: 1.25;
     margin-bottom: 1rem;
