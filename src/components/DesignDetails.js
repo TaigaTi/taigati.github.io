@@ -1,7 +1,8 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import work from "../data/work"
 import Error from "./Error"
+import ImageLightbox from "./ImageLightbox"
 import "../styles/DesignDetails.css"
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, EffectCoverflow, Keyboard } from "swiper/modules";
@@ -93,11 +94,10 @@ function CaseStudyPage({ design }) {
                                 <p><Link className="case-study-inline-link" to={section.link.to}>{section.link.label}</Link></p>
                             )}
                             {section.image && (
-                                <img
+                                <ZoomableImage
                                     src={section.image}
                                     alt={section.imageAlt || design.title}
                                     loading="lazy"
-                                    decoding="async"
                                 />
                             )}
                         </section>
@@ -131,21 +131,59 @@ function CaseStudyLinks({ links, className = "" }) {
     )
 }
 
+// A single image that opens full screen, zoomable, when clicked.
+function ZoomableImage({ src, alt, loading, className = "", buttonClassName = "" }) {
+    const [open, setOpen] = useState(false)
+
+    return (
+        <>
+            <button
+                type="button"
+                className={`zoomable ${buttonClassName}`}
+                onClick={() => setOpen(true)}
+                aria-label={`View larger: ${alt}`}
+            >
+                <img src={src} alt="" loading={loading} decoding="async" className={className} />
+            </button>
+            {open && (
+                <ImageLightbox
+                    images={[{ src, alt }]}
+                    index={0}
+                    onIndexChange={() => {}}
+                    onClose={() => setOpen(false)}
+                />
+            )}
+        </>
+    )
+}
+
 function Gallery({ images, title, className = "", swiperClassName = "" }) {
     const reduceMotion = prefersReducedMotion()
     const [swiper, setSwiper] = useState(null)
     const [activeIndex, setActiveIndex] = useState(0)
+    const [lightboxIndex, setLightboxIndex] = useState(null)
+    // Clicking a side slide only brings it to the centre; clicking the centred one opens it.
+    const pressedActiveSlide = useRef(false)
 
     // One image needs no carousel: show it at its natural shape, capped in height.
     if (images.length === 1) {
         return (
-            <img
+            <ZoomableImage
                 src={images[0]}
                 alt={title}
                 loading="eager"
-                className="block mx-auto max-w-full max-h-[min(56vh,500px)] object-contain rounded-xl"
+                buttonClassName="mx-auto"
+                className="block max-w-full max-h-[min(56vh,500px)] object-contain rounded-xl"
             />
         )
+    }
+
+    const alts = images.map((_, index) => `${title} (${index + 1} of ${images.length})`)
+
+    const closeLightbox = () => {
+        // Leave the carousel on whichever image was being viewed.
+        if (lightboxIndex !== activeIndex) swiper?.slideToLoop(lightboxIndex, 0)
+        setLightboxIndex(null)
     }
 
     return (
@@ -182,13 +220,30 @@ function Gallery({ images, title, className = "", swiperClassName = "" }) {
                         key={index}
                         className="relative w-full h-full transition-all duration-500"
                     >
-                        <img
-                            src={image}
-                            loading={index === 0 ? "eager" : "lazy"}
-                            decoding="async"
-                            alt={`${title} (${index + 1} of ${images.length})`}
-                            className="m-5 max-w-full h-full object-contain"
-                        />
+                        <button
+                            type="button"
+                            className="zoomable m-5 h-full max-w-full"
+                            aria-label={`View larger: ${alts[index]}`}
+                            onPointerDown={(event) => {
+                                pressedActiveSlide.current = event.currentTarget
+                                    .closest(".swiper-slide")
+                                    ?.classList.contains("swiper-slide-active")
+                            }}
+                            onClick={(event) => {
+                                // detail is 0 for keyboard activation, which always opens.
+                                if (event.detail === 0 || pressedActiveSlide.current) {
+                                    setLightboxIndex(index)
+                                }
+                            }}
+                        >
+                            <img
+                                src={image}
+                                loading={index === 0 ? "eager" : "lazy"}
+                                decoding="async"
+                                alt=""
+                                className="max-w-full h-full object-contain"
+                            />
+                        </button>
                     </SwiperSlide>
                 ))}
             </Swiper>
@@ -228,6 +283,15 @@ function Gallery({ images, title, className = "", swiperClassName = "" }) {
                 </button>
 
             </div>
+
+            {lightboxIndex !== null && (
+                <ImageLightbox
+                    images={images.map((src, index) => ({ src, alt: alts[index] }))}
+                    index={lightboxIndex}
+                    onIndexChange={setLightboxIndex}
+                    onClose={closeLightbox}
+                />
+            )}
         </div>
     )
 }
