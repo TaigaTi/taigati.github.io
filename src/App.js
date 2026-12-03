@@ -3,8 +3,7 @@ import { Routes, Route, HashRouter, Navigate, useLocation } from 'react-router-d
 import './App.css';
 import NavBar from './components/NavBar';
 import Home from './components/Home';
-import Projects from './components/Projects';
-import Designs from './components/Designs';
+import Work from './components/Work';
 import Contact from './components/Contact';
 import Awards from './components/Awards';
 import Error from './components/Error';
@@ -23,8 +22,11 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<Navigate to="/" replace />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/designs" element={<Designs />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/work/:id" element={<DesignDetails />} />
+          {/* Old links from before Projects and Designs were combined. */}
+          <Route path="/projects" element={<Navigate to="/work?filter=engineering" replace />} />
+          <Route path="/designs" element={<Navigate to="/work?filter=design" replace />} />
           <Route path="/designs/:id" element={<DesignDetails />} />
           <Route path="/awards" element={<Awards />} />
           <Route path="/contact" element={<Contact />} />

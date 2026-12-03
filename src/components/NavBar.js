@@ -8,7 +8,9 @@ function NavBar(path) {
     const [open, setOpen] = useState(false)
 
     function checkActiveLink(linkPath) {
-        return path['path'] === linkPath
+        const current = path['path']
+        // Highlight Work on a case study page too (/work/9).
+        return linkPath === '/' ? current === '/' : current === linkPath || current.startsWith(linkPath + '/')
     }
 
     const links = [
@@ -20,15 +22,9 @@ function NavBar(path) {
         },
         {
             id: 3,
-            url: '/projects',
-            text: 'Projects',
+            url: '/work',
+            text: 'Work',
             icon: 'fa-briefcase',
-        },
-        {
-            id: 4,
-            url: '/designs',
-            text: 'Designs',
-            icon: 'fa-palette',
         },
         {
             id: 6,

@@ -2,6 +2,7 @@ const designs = [
     {
         id: 9,
         title: "GovBB Design System",
+        categories: ["Engineering", "Design"],
         shortDescription: "Documentation site and AI accessibility tools for the Government of Barbados design system",
         longDescription: ["The documentation site and AI accessibility tools for the design system behind Government of Barbados digital services."],
         cardImage: "assets/designs/govbb-design-system/govbb-design-system.webp",
@@ -65,6 +66,7 @@ const designs = [
     {
         id: 11,
         title: "Form Filler",
+        categories: ["Engineering"],
         shortDescription: "A Chrome extension that fills government test forms in seconds",
         longDescription: ["A Chrome extension I built to fill Government of Barbados forms with realistic test data in seconds instead of minutes."],
         cardImage: "assets/designs/govbb-forms/govbb-forms-hairdresser-licence.webp",
@@ -122,6 +124,7 @@ const designs = [
     {
         id: 10,
         title: "Gov.bb Forms Design Adapter",
+        categories: ["Engineering", "Design"],
         shortDescription: "A design adapter that let government forms render in any design system",
         longDescription: ["A design adapter that let the Government of Barbados forms platform render in any agency's design system."],
         cardImage: "assets/designs/govbb-forms/govbb-forms-environmental-health.webp",
@@ -174,6 +177,11 @@ const designs = [
     {
         id: 1,
         title: "JobWize",
+        categories: ["Design", "Engineering"],
+        links: [
+            { label: "View prototype", url: "https://www.figma.com/proto/omHDfhqrWlSvejzwmBXT9n/JobWize?node-id=8-41&node-type=FRAME&t=ixY3A49jXTDsM8BZ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=8%3A41" },
+            { label: "View code on GitHub", url: "https://github.com/TaigaTi/JobWize" },
+        ],
         shortDescription: "A dynamic job application tracker designed to streamline career journey management",
         longDescription: [
             "A dynamic job application tracker designed to streamline career journey management."],
@@ -193,6 +201,10 @@ const designs = [
     {
         id: 2,
         title: "Pellucid Web",
+        categories: ["Design", "Engineering"],
+        links: [
+            { label: "Visit live site", url: "https://pellucidit.com/" },
+        ],
         shortDescription: "Designed & developed the company website for Pellucid IT",
         longDescription: [
             "Designed and developed the company website for Pellucid IT."],
@@ -228,6 +240,11 @@ const designs = [
     }, {
         id: 4,
         title: "Recall Rumble",
+        categories: ["Design", "Engineering"],
+        links: [
+            { label: "Play the game", url: "https://taigati.github.io/Recall-Rumble/" },
+            { label: "View code on GitHub", url: "https://github.com/TaigaTi/Recall-Rumble" },
+        ],
         shortDescription: "Engaging memory matching game designed to test your recall abilities!",
         longDescription: [
             "Recall Rumble is an engaging memory matching game designed to test your recall abilities! Challenge yourself and see how well you can match your cards."],

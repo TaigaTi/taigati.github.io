@@ -27,6 +27,8 @@ function DesignDetails() {
                     <p className="text-center text-sm md:text-md opacity-80 leading-relaxed">{design.longDescription}</p>
                 </div>
 
+                {design.links?.length > 0 && <CaseStudyLinks links={design.links} className="mb-8" />}
+
                 <Gallery images={design.images} title={design.title} className="w-[90vw] h-[50vh] md:h-[70vh]" />
             </div>
         </div>
