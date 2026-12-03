@@ -29,7 +29,7 @@ Most content changes only touch `src/data/`:
 | File | What it holds |
 |---|---|
 | `experience.js` | Roles, dates, logos and the expandable highlights |
-| `work.js` | Case studies, designs and projects. `type` sets what a card opens, `categories` drive the Work page filters, and `startDate`/`endDate` pick the home page's latest three |
+| `work.js` | Case studies, designs and projects. Every entry has its own page at `/work/<id>`, `type` sets that page's layout, `categories` drive the Work page filters, and `startDate`/`endDate` pick the home page's latest three |
 | `awards.js` | Awards and certificates. Optional `image` opens a viewer; optional `url` adds a Verify link |
 
 Issuer logos for awards and certificates are mapped by issuer name in `src/components/AwardCard.js`; issuers without a logo fall back to the generic icon.
