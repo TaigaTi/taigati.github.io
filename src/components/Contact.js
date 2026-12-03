@@ -60,13 +60,13 @@ function Contact() {
 
                 <div className="flex h-5/6">
                     <div className="contact-browser-menu w-1/3 ">
-                        <ul className='flex flex-col h-full'>
+                        <div className='flex flex-col h-full'>
                             <button id="menu-email" className='menu-button h-1/5' onClick={() => handleClick("email")} style={{ color: "#ffffff", fontWeight: "bold" }}>Email</button>
                             <button id="menu-linkedin" className='menu-button h-1/5' onClick={() => handleClick("linkedin")}>LinkedIn</button>
                             <button id="menu-github" className='menu-button h-1/5' onClick={() => handleClick("github")}>Github</button>
                             <button id="menu-medium" className='menu-button h-1/5' onClick={() => handleClick("medium")}>Medium</button>
                             <button id="menu-youtube" className='menu-button h-1/5 rounded-bl-3xl' onClick={() => handleClick("youtube")}>Youtube</button>
-                        </ul>
+                        </div>
                     </div>
 
                     <div className="contact-browser-content flex flex-col w-2/3">

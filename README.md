@@ -10,7 +10,7 @@ It covers experience, projects, design work, and awards & certificates.
 - Tailwind CSS plus component stylesheets in `src/styles/`
 - Material UI for the mobile menu drawer and certificate viewer
 - AOS for scroll animations
-- Hosted on GitHub Pages, deployed by GitHub Actions on every push to `main` (`.github/workflows/deploy.yml`)
+- Hosted on GitHub Pages. GitHub Actions (`.github/workflows/deploy.yml`) runs the tests, build and accessibility checks on every pull request, and deploys on every push to `main`
 
 ## Project structure
 
@@ -39,7 +39,8 @@ Issuer logos for awards and certificates are mapped by issuer name in `src/compo
 ## Scripts
 
 ```bash
-npm start        # dev server at http://localhost:3000
-npm test         # run tests
-npm run build    # production build into build/
+npm start          # dev server at http://localhost:3000
+npm test           # run tests
+npm run build      # production build into build/
+npm run test:a11y  # axe accessibility check of every page in build/ (needs Python 3; first run: npx playwright install chromium)
 ```
