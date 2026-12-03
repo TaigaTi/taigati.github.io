@@ -1,0 +1,104 @@
+# Deletes a PR's Netlify deploy previews once the PR is merged or closed,
+# so old drafts stop being reachable at deploy-preview-N--<site>.netlify.app.
+# After it runs, the "Deploy Preview" links on that PR return 404.
+#
+# Needs, in repo Settings → Secrets and variables → Actions:
+#   secret   NETLIFY_AUTH_TOKEN  (Netlify → User settings → Applications → Personal access tokens)
+#   variable NETLIFY_SITE_ID     (Netlify → Site configuration → Site details → Site ID)
+# Only deploy previews are deleted: keep Netlify branch deploys off, or a PR
+# branch's <branch>--<site>.netlify.app build will stay up.
+# The token has access to the whole Netlify account, so give it an expiry date.
+#
+# pull_request_target runs this file as it is on main, so a PR can't change it to
+# leak the token, and fork PRs get the secret too. That is safe only because the
+# job never checks out or runs PR code: keep it that way.
+
+name: Clean up Netlify previews
+
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Delete this PR's deploy previews
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          shopt -s inherit_errexit
+          if [ -z "${NETLIFY_AUTH_TOKEN}" ] || [ -z "${NETLIFY_SITE_ID}" ]; then
+            echo "::warning::NETLIFY_AUTH_TOKEN or NETLIFY_SITE_ID is not set; skipping cleanup."
+            exit 0
+          fi
+
+          api="https://api.netlify.com/api/v1"
+          auth="Authorization: Bearer ${NETLIFY_AUTH_TOKEN}"
+          get() { curl -fsS --retry 3 --retry-all-errors -H "$auth" "$1"; }
+
+          # Never delete the deploy the site's main URL serves.
+          published=$(get "$api/sites/$NETLIFY_SITE_ID" | jq -r '.published_deploy.id // ""')
+
+          # Print "id state" for every deploy-preview deploy built for this PR, across all pages.
+          list_previews() {
+            local page=1 batch
+            while :; do
+              if [ "$page" -gt 50 ]; then
+                echo "::warning::Stopped after 50 pages of deploys; older previews may remain." >&2
+                break
+              fi
+              batch=$(get "$api/sites/$NETLIFY_SITE_ID/deploys?page=$page&per_page=100")
+              if ! jq -e 'type == "array"' >/dev/null <<<"$batch"; then
+                echo "::error::Unexpected response listing deploys (page $page)." >&2
+                return 1
+              fi
+              [ "$(jq length <<<"$batch")" -eq 0 ] && break
+              jq -r --argjson pr "$PR_NUMBER" --arg pub "$published" \
+                '.[] | select(.context == "deploy-preview" and .review_id == $pr and .id != $pub) | "\(.id) \(.state)"' <<<"$batch"
+              page=$((page + 1))
+            done
+          }
+
+          # A build started just before the PR closed would come back after the delete,
+          # so wait (up to ~5 minutes) for this PR's builds to finish first.
+          for attempt in $(seq 1 15); do
+            previews=$(list_previews)
+            if ! awk '$2 ~ /^(enqueued|building|uploading|uploaded|preparing|prepared|processing)$/ { found = 1 } END { exit !found }' <<<"$previews"; then
+              break
+            fi
+            if [ "$attempt" -eq 15 ]; then
+              echo "::warning::A preview build is still running; deleting what's there anyway."
+              break
+            fi
+            echo "Waiting for a preview build to finish..."
+            sleep 20
+          done
+          # Paging can repeat a deploy if new ones arrive mid-list, so dedupe.
+          ids=$(awk 'NF && $2 != "deleted" { print $1 }' <<<"$previews" | sort -u)
+
+          # Keep going past a failed delete so one bad deploy doesn't leave the rest up.
+          # A 404 means it's already gone (for example a retried delete that had succeeded).
+          count=0
+          failed=0
+          for id in $ids; do
+            code=$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' -X DELETE -H "$auth" "$api/deploys/$id" || true)
+            case "$code" in
+              2??)
+                echo "Deleted deploy $id"
+                count=$((count + 1)) ;;
+              404)
+                echo "Deploy $id was already gone" ;;
+              *)
+                echo "::warning::Could not delete deploy $id (HTTP $code)"
+                failed=1 ;;
+            esac
+          done
+          echo "Deleted $count deploy preview(s) for PR #$PR_NUMBER."
+          exit "$failed"
