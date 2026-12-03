@@ -95,7 +95,7 @@ function NavBar(path) {
                                 })}
                             </div>
                         </div>
-                        <img src="software-engineer.png" alt="Software Engineer" width={200} />
+                        <img src="software-engineer.png" alt="Software Engineer" width={200} height={28} />
                     </Box>
                 </Drawer>
             </div>

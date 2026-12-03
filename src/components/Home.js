@@ -18,12 +18,12 @@ function Home() {
                 <div className="container flex flex-col items-center justify-center gap-2">
                     <img className="avatar" src="technicallyti.webp" alt="Illustrated portrait of Tarika Birch" width={1000} height={1000} />
                     <div id="cursor-container-landing">
-                        <img className="developer-cursor" src="assets/cursors/developer-cursor.png" alt="" />
-                        <img className="designer-cursor" src="assets/cursors/designer-cursor.png" alt="" />
-                        <img className="artist-cursor" src="assets/cursors/artist-cursor.png" alt="" />
+                        <img className="developer-cursor" src="assets/cursors/developer-cursor.png" alt="" width={500} height={500} />
+                        <img className="designer-cursor" src="assets/cursors/designer-cursor.png" alt="" width={500} height={500} />
+                        <img className="artist-cursor" src="assets/cursors/artist-cursor.png" alt="" width={500} height={500} />
                     </div>
                     <h1 className='text-5xl md:text-6xl mb-1'>Tarika Birch</h1>
-                    <img className="frontend" src="software-engineer.png" alt="Software Engineer" />
+                    <img className="frontend" src="software-engineer.png" alt="Software Engineer" width={1124} height={157} />
 
                     <a className="text-lg resume-button rounded mt-5 px-6 py-1 flex gap-2 items-center hover:scale-105 ease-in"
                         download="Tarika_Birch-Resume.pdf" href="assets/Tarika_Birch-Resume.pdf">
@@ -214,7 +214,7 @@ function Home() {
                     data-aos-once="true"
                     data-aos-easing="ease-in-out"
                     className='h-full flex justify-center items-center'>
-                    <img src="software-engineer.png" alt='Software Engineer' className='frontend-footer' loading="lazy" />
+                    <img src="software-engineer.png" alt='Software Engineer' className='frontend-footer' width={1124} height={157} loading="lazy" />
                 </div>
             </section>
 
