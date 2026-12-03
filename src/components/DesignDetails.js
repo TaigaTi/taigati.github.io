@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
-import designs from "../data/designs"
+import work from "../data/work"
+import Error from "./Error"
 import "../styles/DesignDetails.css"
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, EffectCoverflow, Keyboard } from "swiper/modules";
@@ -11,7 +12,11 @@ const prefersReducedMotion = () =>
 
 function DesignDetails() {
     const id = parseInt(window.location.href.split("/").pop())
-    const design = designs.find((design) => design.id === id)
+    const design = work.find((item) => item.id === id && item.type !== "project")
+
+    if (!design) {
+        return <Error />
+    }
 
     if (design.caseStudy) {
         return <CaseStudyPage design={design} />

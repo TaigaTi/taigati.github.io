@@ -10,7 +10,7 @@ const filters = [
 ]
 
 function matches(item, filter) {
-    if (filter === "case-studies") return item.isCaseStudy
+    if (filter === "case-studies") return item.type === "case-study"
     if (filter === "engineering") return item.categories.includes("Engineering")
     if (filter === "design") return item.categories.includes("Design")
     return true
@@ -50,7 +50,7 @@ function Work() {
             <p className="sr-only" aria-live="polite">{items.length} items shown</p>
 
             <div className="projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-12 pt-8">
-                {items.map((item) => <WorkCard key={item.key} item={item} />)}
+                {items.map((item) => <WorkCard key={item.id} item={item} />)}
             </div>
         </div>
     )

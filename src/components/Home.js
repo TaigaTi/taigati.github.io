@@ -3,9 +3,9 @@ import '../styles/Home.css'
 import Skills from './Skills';
 import Socials from './Socials';
 import ExperienceCard from './ExperienceCard';
-import ProjectPreview from './ProjectPreview';
+import WorkCard from './WorkCard';
 import AwardCard from './AwardCard';
-import projects from '../data/projects';
+import { latestWork } from '../data/work';
 import awards from '../data/awards';
 import { newestFirst } from '../utils/awardDates';
 import experience from '../data/experience';
@@ -168,8 +168,8 @@ function Home() {
                 </div>
 
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-4 p-6'>
-                    {projects.slice(0, 3).map((project) => (
-                        <ProjectPreview key={project.id} {...project} />
+                    {latestWork.slice(0, 3).map((item) => (
+                        <WorkCard key={item.id} item={item} />
                     ))}
                 </div>
 
