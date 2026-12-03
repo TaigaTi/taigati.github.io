@@ -96,3 +96,17 @@ test('case studies with a story repeat their links at the end', () => {
   const link = caseStudy.caseStudy.links[0];
   expect(screen.getAllByRole('link', { name: `${link.label} (opens in a new tab)` })).toHaveLength(2);
 });
+
+test.each(['999', 'not-a-number', ''])('an unknown id ("%s") shows the 404 page', (id) => {
+  window.history.pushState({}, '', `/#/work/${id}`);
+  render(<MemoryRouter><DesignDetails /></MemoryRouter>);
+  expect(screen.getByRole('heading', { name: '404' })).toBeInTheDocument();
+  expect(screen.queryByRole('article')).not.toBeInTheDocument();
+});
+
+test('old /designs/:id links still open the work page', () => {
+  const [item] = designs;
+  window.history.pushState({}, '', `/#/designs/${item.id}`);
+  render(<MemoryRouter><DesignDetails /></MemoryRouter>);
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(item.title);
+});
