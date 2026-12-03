@@ -10,12 +10,15 @@
 # The token has access to the whole Netlify account, so give it an expiry date.
 #
 # Uses pull_request, not pull_request_target: GitHub blocks pull_request_target on
-# public repos by default. So fork PRs (which get no secrets) aren't cleaned up, and
-# the workflow runs as it is on the PR's branch, so anyone who can push a branch
-# could edit it to read the token. Never check out or run PR code in this job.
+# public repos by default. So fork and Dependabot PRs (which get no Actions secrets)
+# are skipped, and a PR closed without merging runs the workflow as edited on its
+# branch, so anyone who can push a branch could edit it to read the token. Never
+# check out or run PR code in this job.
 #
-# To clean up a PR by hand (for example one closed before this existed), run this
-# workflow from the Actions tab and give it the PR number.
+# GitHub doesn't run pull_request workflows for a PR with merge conflicts, so a
+# conflicting PR closed without merging isn't cleaned up either. For those, and
+# PRs closed before this existed, run this workflow from the Actions tab and give
+# it the PR number.
 
 name: Clean up Netlify previews
 
@@ -25,7 +28,7 @@ on:
   workflow_dispatch:
     inputs:
       pr_number:
-        description: PR number whose deploy previews to delete
+        description: Closed PR whose deploy previews to delete
         required: true
         type: number
 
