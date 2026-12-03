@@ -16,7 +16,7 @@ const projects = [
         longDescription: "Designed and developed the company website for Tessera Studios.",
         tags: ["React", "Tailwind", "Typescript", "Figma"],
         image: "assets/projects/tessera.webp",
-        link: "https://tessera-studios.com",
+        link: "https://www.tessera-studios.com/",
         repo: "",
     },
     {
