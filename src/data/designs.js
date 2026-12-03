@@ -2,10 +2,11 @@ const designs = [
     {
         id: 9,
         title: "GOV.BB Design System",
+        startDate: "2026-06",
         categories: ["Engineering", "Design"],
         shortDescription: "Documentation site and AI accessibility tools for the Government of Barbados design system",
         longDescription: ["The documentation site and AI accessibility tools for the design system behind Government of Barbados digital services."],
-        cardImage: "assets/designs/govbb-design-system/govbb-design-system-cover.webp",
+        cardImage: "assets/designs/govbb-design-system/govbb-design-system-crest-cover.webp",
         images: [
             "assets/designs/govbb-design-system/govbb-design-system.webp",
             "assets/designs/govbb-design-system/govbb-design-system-date-input.webp",
@@ -65,6 +66,8 @@ const designs = [
     {
         id: 11,
         title: "Form Filler",
+        startDate: "2026-05",
+        endDate: "2026-06",
         categories: ["Engineering"],
         shortDescription: "A Chrome extension that fills government test forms in seconds",
         longDescription: ["A Chrome extension I built to fill Government of Barbados forms with realistic test data in seconds instead of minutes."],
@@ -130,10 +133,12 @@ const designs = [
     {
         id: 10,
         title: "GOV.BB Forms Design Adapter",
+        startDate: "2026-04",
+        endDate: "2026-04",
         categories: ["Engineering", "Design"],
         shortDescription: "A design adapter that let government forms render in any design system",
         longDescription: ["A design adapter that let the Government of Barbados forms platform render in any agency's design system."],
-        cardImage: "assets/designs/govbb-forms/govbb-design-adapter-cover.webp",
+        cardImage: "assets/designs/govbb-forms/govbb-design-adapter-crest-cover.webp",
         images: [
             "assets/designs/govbb-forms/govbb-forms-food-business-licence.webp",
             "assets/designs/govbb-forms/govbb-forms-environmental-health.webp",
@@ -174,8 +179,71 @@ const designs = [
         },
     },
     {
+        id: 12,
+        title: "Battle of the Algorithms",
+        startDate: "2025-03",
+        endDate: "2025-06",
+        categories: ["Engineering", "Design"],
+        shortDescription: "A two-week AI coding tournament where developers programmed snakes to battle live",
+        longDescription: ["An AI coding tournament I organised, built and hosted, where developers programmed snakes to compete in a live knockout tournament."],
+        cardImage: "assets/designs/battle-of-the-algorithms/battle-of-the-algorithms-cover.webp",
+        images: [
+            "assets/designs/battle-of-the-algorithms/battle-of-the-algorithms.webp",
+            "assets/designs/battle-of-the-algorithms/battle-of-the-algorithms-contestants.webp",
+            "assets/designs/battle-of-the-algorithms/battle-of-the-algorithms-bracket.webp",
+            "assets/designs/battle-of-the-algorithms/battle-of-the-algorithms-winner.webp",
+        ],
+        prototype: "",
+        tags: ["Python", "Pygame", "Game Development"],
+        caseStudy: {
+            facts: [
+                { label: "Role", value: "Organiser, game developer and host" },
+                { label: "Timeline", value: "March to June 2025" },
+                { label: "Tools", value: "Python, Pygame" },
+                { label: "Team", value: "Solo, with 7 competitors" },
+            ],
+            sections: [
+                {
+                    title: "The idea",
+                    paragraphs: [
+                        "I wanted a fun challenge that would build community around Technically Ti. So I came up with Battle of the Algorithms: developers get two weeks to program an AI snake, then their snakes face each other live in a knockout tournament.",
+                        "I did it all myself. I organised it, built the game, wrote the docs and hosted the stream.",
+                    ],
+                },
+                {
+                    title: "Building the game",
+                    paragraphs: [
+                        "I built the game in Pygame. Each snake moves around a grid with random obstacles and tries to eat apples while staying away from walls, obstacles and the other snake. There are always three apples on the board. A round lasts five minutes, and if the scores are tied at the end it goes to Sudden Death: the board clears and the first snake to reach a single apple wins.",
+                        "So that everyone started on equal footing, every competitor got the same game and the same controller API. Their code only needed one function that takes in the game state and returns a direction. I wrote a competition brief, API docs and algorithm guidelines. I also wrote a policy on using AI coding tools: they were allowed, but you had to understand and stand behind every line you submitted.",
+                    ],
+                },
+                {
+                    title: "A decision I'm proud of",
+                    paragraphs: [
+                        "The decision I'm proudest of is how the game gives each snake time to think. Each snake's code runs in its own thread, and both get the same snapshot of the board at the same moment. Neither snake gets an advantage from moving first. Each one has 50 milliseconds to choose a direction, and if it takes longer it keeps moving the way it was going.",
+                        "That kept the game fair, and it meant a slow or stuck algorithm could never freeze the stream for everyone else.",
+                    ],
+                    image: "assets/designs/battle-of-the-algorithms/battle-of-the-algorithms-timelimit.webp",
+                    imageAlt: "Tournament rules slide: each algorithm must return a valid decision in under 50ms, or the snake continues in the same direction",
+                },
+                {
+                    title: "Tournament night",
+                    paragraphs: [
+                        "I invited 8 developers, and 7 were able to compete on the night. On June 14, 2025, their snakes faced each other in best-of-3 brackets, streamed live on Technically Ti. I ran the game and hosted the stream on my own. Thelema won.",
+                    ],
+                },
+            ],
+            links: [
+                { label: "Watch the live tournament", url: "https://www.youtube.com/watch?v=jBTWFnLSXlM" },
+                { label: "View code on GitHub", url: "https://github.com/TaigaTi/Battle-of-the-Algorithms-I" },
+            ],
+        },
+    },
+    {
         id: 1,
         title: "JobWize",
+        startDate: "2024-03",
+        endDate: "2024-07",
         categories: ["Design", "Engineering"],
         links: [
             { label: "View prototype", url: "https://www.figma.com/proto/omHDfhqrWlSvejzwmBXT9n/JobWize?node-id=8-41&node-type=FRAME&t=ixY3A49jXTDsM8BZ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=8%3A41" },
@@ -200,6 +268,8 @@ const designs = [
     {
         id: 2,
         title: "Pellucid Web",
+        startDate: "2024-06",
+        endDate: "2025-01",
         categories: ["Design", "Engineering"],
         links: [
             { label: "Visit live site", url: "https://pellucidit.com/" },
@@ -222,6 +292,8 @@ const designs = [
     }, {
         id: 3,
         title: "FST Handbooks",
+        startDate: "2023-07",
+        endDate: "2023-08",
         shortDescription: "Handbooks for the Faculty of Science & Technology",
         longDescription: [
             "This project involved the creation of three distinct and visually appealing covers for the Faculty of Science & Technology (FST) at the University of the West Indies, Cave Hill Campus."
@@ -239,6 +311,8 @@ const designs = [
     }, {
         id: 4,
         title: "Recall Rumble",
+        startDate: "2024-01",
+        endDate: "2024-10",
         categories: ["Design", "Engineering"],
         links: [
             { label: "Play the game", url: "https://taigati.github.io/Recall-Rumble/" },
@@ -259,6 +333,8 @@ const designs = [
     }, {
         id: 5,
         title: "Querencia Studios",
+        startDate: "2021",
+        endDate: "2021",
         shortDescription: "Branding, marketing materials and video editing for Querencia Studios",
         longDescription: [
             "Branding, marketing materials and video editing for Querencia Studios."],
@@ -275,6 +351,8 @@ const designs = [
     }, {
         id: 6,
         title: "CSS - UWI (FST)",
+        startDate: "2023-09",
+        endDate: "2025-05",
         shortDescription: "Branding and marketing materials for Computer Science Society",
         longDescription: [
             "Branding and marketing materials for Computer Science Society, Faculty of Science and Technology at the University of the West Indies, Cave Hill."],
@@ -291,6 +369,8 @@ const designs = [
     }, {
         id: 7,
         title: "The Document Place",
+        startDate: "2021",
+        endDate: "2021",
         shortDescription: "Branding and marketing materials for The Document Place",
         longDescription: [
             "Branding and marketing materials for The Document Place."],
@@ -308,6 +388,8 @@ const designs = [
     {
         id: 8,
         title: "Academic Link-Edu",
+        startDate: "2022-08",
+        endDate: "2023-04",
         shortDescription: "Logo creation, branding and marketing materials for Academic Link-Edu",
         longDescription: [
             "Logo creation, branding and marketing materials for Academic Link-Edu."],
