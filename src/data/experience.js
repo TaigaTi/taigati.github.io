@@ -59,7 +59,7 @@ const experience = [
         startDate: "Jun 2024",
         endDate: "Jan 2025",
         location: "Remote",
-        logo: "assets/logos/pellucid.png",
+        logo: "assets/logos/pellucid.webp",
         highlights: [
             "Designed and developed the Pellucid IT company website with Drupal",
             "Built a custom deployment module that automated configuration management and streamlined CI/CD",
@@ -72,7 +72,7 @@ const experience = [
         startDate: "Jan 2024",
         endDate: "Jun 2024",
         location: "Remote",
-        logo: "assets/logos/pellucid.png",
+        logo: "assets/logos/pellucid.webp",
         highlights: [
             "Designed and built a modern React interface for the CPAG Biodiversity Dashboard, streamlining Protected Areas management",
             "Helped merge the CPAG Biodiversity and Conservation Dashboard codebases, removing duplicated modules",
@@ -98,7 +98,7 @@ const experience = [
         startDate: "Jun 2023",
         endDate: "Jul 2023",
         location: "Barbados",
-        logo: "assets/logos/cbb.png",
+        logo: "assets/logos/cbb.webp",
         highlights: [
             "Developed prototypes for a Knowledge Transfer tool to capture critical knowledge and support business continuity across teams",
             "Worked with the Business Analyst to create schematics and workflow diagrams that supported strategic decision-making",
