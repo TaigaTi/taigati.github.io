@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import designs from "../data/designs"
 import "../styles/DesignDetails.css"
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -27,6 +28,8 @@ function DesignDetails() {
                     <p className="text-center text-sm md:text-md opacity-80 leading-relaxed">{design.longDescription}</p>
                 </div>
 
+                {design.links?.length > 0 && <CaseStudyLinks links={design.links} className="mb-8" />}
+
                 <Gallery images={design.images} title={design.title} className="w-[90vw] h-[50vh] md:h-[70vh]" />
             </div>
         </div>
@@ -41,7 +44,7 @@ function CaseStudyPage({ design }) {
 
     return (
         <article className="case-study w-full max-w-5xl mx-auto px-5 md:px-10 pt-10 md:pt-8 pb-24 text-start">
-            <header className="case-study-column">
+            <header className="case-study-column text-center">
                 <h1 className="case-study-title">{design.title}</h1>
                 <p className="case-study-lede">{summary}</p>
             </header>
@@ -75,6 +78,10 @@ function CaseStudyPage({ design }) {
                             {section.paragraphs.map((paragraph, index) => (
                                 <p key={index}>{paragraph}</p>
                             ))}
+                            {/* Optional link to another page on the site, e.g. a related case study. */}
+                            {section.link && (
+                                <p><Link className="case-study-inline-link" to={section.link.to}>{section.link.label}</Link></p>
+                            )}
                             {section.image && (
                                 <img
                                     src={section.image}

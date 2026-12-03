@@ -164,7 +164,7 @@ function Home() {
             <section id="projects" className='w-full p-2 md:p-10'>
                 <div className='flex justify-between px-8'>
                     <h1 className="text-2xl">Latest Projects</h1>
-                    <Link to='/projects' className='hover:text-purple-300 ease-in duration-200'>View All</Link>
+                    <Link to='/work' className='hover:text-purple-300 ease-in duration-200'>View All</Link>
                 </div>
 
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-4 p-6'>

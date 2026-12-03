@@ -29,7 +29,7 @@
 }
 
 .case-study-lede {
-    margin-top: 0.75rem;
+    margin: 0.75rem auto 0;
     max-width: 60ch;
     font-size: clamp(1.05rem, 1.4vw, 1.2rem);
     line-height: 1.6;
@@ -151,4 +151,14 @@
     .case-study-link-secondary {
         transition: none;
     }
+}
+
+.case-study-inline-link {
+    color: #b9a6ff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.case-study-inline-link:hover {
+    color: #ffffff;
 }
