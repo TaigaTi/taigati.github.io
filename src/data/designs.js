@@ -109,8 +109,8 @@ const designs = [
                 {
                     title: "Outcome",
                     paragraphs: [
-                        "The adapter worked, but it was shelved when the team stopped prioritising the digital public good direction and settled on one design system. It could still be useful if that work is picked back up.",
-                        "Form Filler outlived it. The team still uses it for testing and stakeholder demos, and it has made both much faster. While testing the forms I also raised test coverage of the forms and backend services to about 95%, with minimum thresholds in CI so that coverage can't quietly slip.",
+                        "The adapter worked, but it was shelved when the team stopped prioritising the digital public good direction. It could still be useful if that work is picked back up.",
+                        "Form Filler outlived it. The team still uses it for testing and stakeholder demos, and it has made both much faster. I also raised test coverage of the forms and backend services to about 95%, with minimum thresholds in CI so that coverage can't quietly slip.",
                     ],
                 },
             ],
