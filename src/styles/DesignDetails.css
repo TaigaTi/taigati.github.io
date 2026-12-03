@@ -77,10 +77,17 @@
 }
 
 .swiper-slide {
-    padding: 40px !important;
-    display: flex !important; 
+    padding: 0.5rem !important;
+    display: flex !important;
     justify-content: center !important;
     align-items: center !important;
+}
+
+/* Wider screens have room for breathing space around each slide. */
+@media (min-width: 768px) {
+    .swiper-slide {
+        padding: 40px !important;
+    }
 }
 
 /* Case study pages: a single centred reading column. */

@@ -222,7 +222,7 @@ function Gallery({ images, title, className = "", swiperClassName = "" }) {
                     >
                         <button
                             type="button"
-                            className="zoomable m-5 h-full max-w-full"
+                            className="zoomable md:m-5 h-full max-w-full"
                             aria-label={`View larger: ${alts[index]}`}
                             onPointerDown={(event) => {
                                 pressedActiveSlide.current = event.currentTarget
