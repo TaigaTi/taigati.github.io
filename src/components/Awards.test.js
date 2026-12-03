@@ -54,8 +54,11 @@ test('search matches title, issuer and date, ignoring case', () => {
 test('the issuer filter combines with the type filter', () => {
   renderAt();
   userEvent.selectOptions(screen.getByLabelText('Issuer'), 'Coursera');
-  userEvent.selectOptions(screen.getByLabelText('Type'), 'certificate');
-  expect(shownCount()).toBe(awards.filter((award) => award.issuer === 'Coursera' && award.type === 'certificate').length);
+  expect(shownCount()).toBe(awards.filter((award) => award.issuer === 'Coursera').length);
+
+  // Coursera only issues certificates, so asking for its awards must show nothing.
+  userEvent.selectOptions(screen.getByLabelText('Type'), 'award');
+  expect(shownCount()).toBe(0);
 });
 
 test('sorting reorders the cards in each section', () => {

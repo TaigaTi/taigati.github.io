@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import DesignDetails from './DesignDetails';
+import App from '../App';
 import work from '../data/work';
 
 // Swiper ships ESM-only, which CRA's Jest can't load, so carousels render only their controls here.
@@ -107,6 +108,6 @@ test.each(['999', 'not-a-number', ''])('an unknown id ("%s") shows the 404 page'
 test('old /designs/:id links still open the work page', () => {
   const [item] = designs;
   window.history.pushState({}, '', `/#/designs/${item.id}`);
-  render(<MemoryRouter><DesignDetails /></MemoryRouter>);
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(item.title);
+  render(<App />);
+  expect(within(screen.getByRole('article')).getByRole('heading', { level: 1 })).toHaveTextContent(item.title);
 });
