@@ -1,6 +1,7 @@
 # Deletes a PR's Netlify deploy previews once the PR is merged or closed,
 # so old drafts stop being reachable at deploy-preview-N--<site>.netlify.app.
-# After it runs, the "Deploy Preview" links on that PR return 404.
+# It then rewrites Netlify's "Deploy Preview ready" comment on the PR, so the PR
+# doesn't keep showing links that now return 404.
 #
 # Needs, in repo Settings → Secrets and variables → Actions:
 #   secret   NETLIFY_AUTH_TOKEN  (Netlify → User settings → Applications → Personal access tokens)
@@ -32,7 +33,8 @@ on:
         required: true
         type: number
 
-permissions: {}
+permissions:
+  pull-requests: write # to edit Netlify's comment on the PR
 
 jobs:
   cleanup:
@@ -44,6 +46,7 @@ jobs:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           shopt -s inherit_errexit
@@ -103,6 +106,7 @@ jobs:
           # Keep going past a failed delete so one bad deploy doesn't leave the rest up.
           # A 404 means it's already gone (for example a retried delete that had succeeded).
           count=0
+          gone=0
           failed=0
           for id in $ids; do
             code=$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' -X DELETE -H "$auth" "$api/deploys/$id" || true)
@@ -111,11 +115,34 @@ jobs:
                 echo "Deleted deploy $id"
                 count=$((count + 1)) ;;
               404)
-                echo "Deploy $id was already gone" ;;
+                echo "Deploy $id was already gone"
+                gone=$((gone + 1)) ;;
               *)
                 echo "::warning::Could not delete deploy $id (HTTP $code)"
                 failed=1 ;;
             esac
           done
           echo "Deleted $count deploy preview(s) for PR #$PR_NUMBER."
+
+          # Rewrite Netlify's comment only once every preview is really gone.
+          if [ "$failed" -eq 0 ] && [ $((count + gone)) -gt 0 ]; then
+            run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            body="### Deploy Preview removed
+
+          This PR's Netlify deploy previews were deleted after it closed, so its preview links no longer work. [Cleanup run]($run_url)"
+            if comments=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" \
+                --jq '.[] | select(.user.login == "netlify[bot]" and (.body | contains("Deploy Preview"))) | .id'); then
+              for cid in $comments; do
+                if gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$cid" -f body="$body" >/dev/null; then
+                  echo "Updated Netlify comment $cid"
+                else
+                  echo "::warning::Could not update Netlify comment $cid"
+                  failed=1
+                fi
+              done
+            else
+              echo "::warning::Could not list PR #$PR_NUMBER's comments"
+              failed=1
+            fi
+          fi
           exit "$failed"
