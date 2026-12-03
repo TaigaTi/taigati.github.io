@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import designs from "../data/designs"
 import "../styles/DesignDetails.css"
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -77,6 +78,10 @@ function CaseStudyPage({ design }) {
                             {section.paragraphs.map((paragraph, index) => (
                                 <p key={index}>{paragraph}</p>
                             ))}
+                            {/* Optional link to another page on the site, e.g. a related case study. */}
+                            {section.link && (
+                                <p><Link className="case-study-inline-link" to={section.link.to}>{section.link.label}</Link></p>
+                            )}
                             {section.image && (
                                 <img
                                     src={section.image}

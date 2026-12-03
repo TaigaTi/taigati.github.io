@@ -162,8 +162,9 @@ const designs = [
                 {
                     title: "Testing it",
                     paragraphs: [
-                        "Every change to the renderer meant checking every form again, and testing by hand took 3 to 5 minutes per page. So I built Form Filler, a Chrome extension that fills a form in 10 to 30 seconds per page. It has its own case study.",
+                        "Every change to the renderer meant checking every form again, and testing by hand took 3 to 5 minutes per page. So I built Form Filler, a Chrome extension that fills a form in 10 to 30 seconds per page.",
                     ],
+                    link: { label: "Read the Form Filler case study", to: "/work/11" },
                 },
                 {
                     title: "Outcome",
