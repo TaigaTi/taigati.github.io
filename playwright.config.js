@@ -6,13 +6,13 @@ module.exports = defineConfig({
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: 'http://localhost:4173',
+    baseURL: 'http://localhost:4317',
     ...devices['Desktop Chrome'],
     contextOptions: { reducedMotion: 'reduce' },
   },
   webServer: {
-    command: 'python3 -m http.server 4173 --directory build',
-    url: 'http://localhost:4173',
+    command: 'python3 -m http.server 4317 --directory build',
+    url: 'http://localhost:4317',
     reuseExistingServer: !process.env.CI,
     stderr: 'ignore',
   },
