@@ -5,7 +5,7 @@ const designs = [
         categories: ["Engineering", "Design"],
         shortDescription: "Documentation site and AI accessibility tools for the Government of Barbados design system",
         longDescription: ["The documentation site and AI accessibility tools for the design system behind Government of Barbados digital services."],
-        cardImage: "assets/designs/govbb-design-system/govbb-design-system-cover.webp",
+        cardImage: "assets/designs/govbb-design-system/govbb-design-system-crest-cover.webp",
         images: [
             "assets/designs/govbb-design-system/govbb-design-system.webp",
             "assets/designs/govbb-design-system/govbb-design-system-date-input.webp",
@@ -133,7 +133,7 @@ const designs = [
         categories: ["Engineering", "Design"],
         shortDescription: "A design adapter that let government forms render in any design system",
         longDescription: ["A design adapter that let the Government of Barbados forms platform render in any agency's design system."],
-        cardImage: "assets/designs/govbb-forms/govbb-design-adapter-cover.webp",
+        cardImage: "assets/designs/govbb-forms/govbb-design-adapter-crest-cover.webp",
         images: [
             "assets/designs/govbb-forms/govbb-forms-food-business-licence.webp",
             "assets/designs/govbb-forms/govbb-forms-environmental-health.webp",
