@@ -1,14 +1,20 @@
 # Deletes a PR's Netlify deploy previews once the PR is merged or closed,
 # so old drafts stop being reachable at deploy-preview-N--<site>.netlify.app.
+# After it runs, the "Deploy Preview" links on that PR return 404.
 #
 # Needs, in repo Settings → Secrets and variables → Actions:
 #   secret   NETLIFY_AUTH_TOKEN  (Netlify → User settings → Applications → Personal access tokens)
 #   variable NETLIFY_SITE_ID     (Netlify → Site configuration → Site details → Site ID)
+# The token has access to the whole Netlify account, so give it an expiry date.
+#
+# pull_request_target runs this file as it is on main, so a PR can't change it to
+# leak the token, and fork PRs get the secret too. That is safe only because the
+# job never checks out or runs PR code: keep it that way.
 
 name: Clean up Netlify previews
 
 on:
-  pull_request:
+  pull_request_target:
     types: [closed]
 
 permissions: {}
@@ -16,6 +22,7 @@ permissions: {}
 jobs:
   cleanup:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Delete this PR's deploy previews
         env:
@@ -31,22 +38,37 @@ jobs:
 
           api="https://api.netlify.com/api/v1"
           auth="Authorization: Bearer ${NETLIFY_AUTH_TOKEN}"
+          get() { curl -fsS --retry 3 --retry-all-errors -H "$auth" "$1"; }
+
+          # Never delete the deploy the site's main URL serves.
+          published=$(get "$api/sites/$NETLIFY_SITE_ID" | jq -r '.published_deploy.id // ""')
 
           # Collect every deploy-preview deploy built for this PR, across all pages.
           ids=""
           page=1
-          while :; do
-            batch=$(curl -fsS -H "$auth" "$api/sites/$NETLIFY_SITE_ID/deploys?page=$page&per_page=100")
+          while [ "$page" -le 50 ]; do
+            batch=$(get "$api/sites/$NETLIFY_SITE_ID/deploys?page=$page&per_page=100")
+            if ! jq -e 'type == "array"' >/dev/null <<<"$batch"; then
+              echo "::error::Unexpected response listing deploys (page $page)."
+              exit 1
+            fi
             [ "$(jq length <<<"$batch")" -eq 0 ] && break
-            ids="$ids $(jq -r --argjson pr "$PR_NUMBER" \
-              '.[] | select(.context == "deploy-preview" and .review_id == $pr) | .id' <<<"$batch")"
+            ids="$ids $(jq -r --argjson pr "$PR_NUMBER" --arg pub "$published" \
+              '.[] | select(.context == "deploy-preview" and .review_id == $pr and .id != $pub) | .id' <<<"$batch")"
             page=$((page + 1))
           done
 
+          # Keep going past a failed delete so one bad deploy doesn't leave the rest up.
           count=0
+          failed=0
           for id in $ids; do
-            curl -fsS -X DELETE -H "$auth" "$api/deploys/$id" >/dev/null
-            echo "Deleted deploy $id"
-            count=$((count + 1))
+            if curl -fsS --retry 3 --retry-all-errors -X DELETE -H "$auth" "$api/deploys/$id" >/dev/null; then
+              echo "Deleted deploy $id"
+              count=$((count + 1))
+            else
+              echo "::warning::Could not delete deploy $id"
+              failed=1
+            fi
           done
           echo "Deleted $count deploy preview(s) for PR #$PR_NUMBER."
+          exit "$failed"
