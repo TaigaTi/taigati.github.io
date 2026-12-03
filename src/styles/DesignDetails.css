@@ -90,9 +90,8 @@
     }
 }
 
-/* Colours for the link buttons, which case study and gallery pages share. */
-.case-study,
-.design-details {
+/* Colours for the case study pages' link buttons and accents. */
+.case-study {
     --cs-iris: #7052db;
     --cs-iris-hover: #5d42c4;
     --cs-lilac: #b9a8ff;

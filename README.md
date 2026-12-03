@@ -31,7 +31,7 @@ Most content changes only touch `src/data/`:
 | `about.js` | The "Who Am I?" cards. Optional `subtitle` adds a middle line; optional `url` makes the card a link |
 | `education.js` | Degrees, in the same shape as `experience.js` |
 | `experience.js` | Roles, dates, logos and the expandable highlights |
-| `work.js` | Case studies, designs and projects. Every entry has its own page at `/work/<id>`: entries with a `caseStudy` and all projects get the article layout, the rest a gallery. Projects can set optional `role` and `team`. `categories` drive the Work page filters, and `startDate`/`endDate` pick the home page's latest three |
+| `work.js` | Case studies, designs and projects. Every entry has its own article-style page at `/work/<id>`, with a taller gallery for designs. Entries can set optional `role` and `team`. `categories` drive the Work page filters, and `startDate`/`endDate` pick the home page's latest three |
 | `awards.js` | Awards and certificates. Optional `image` opens a viewer; optional `url` adds a Verify link |
 
 Issuer logos for awards and certificates are mapped by issuer name in `src/components/AwardCard.js`; issuers without a logo fall back to the generic icon.

@@ -3,7 +3,6 @@ import { Link } from "react-router-dom"
 import work from "../data/work"
 import Error from "./Error"
 import ImageLightbox from "./ImageLightbox"
-import "../styles/DesignCard.css"
 import "../styles/DesignDetails.css"
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, EffectCoverflow, Keyboard } from "swiper/modules";
@@ -20,35 +19,7 @@ function DesignDetails() {
         return <Error />
     }
 
-    if (design.caseStudy || design.type === "project") {
-        return <CaseStudyPage design={design} />
-    }
-
-    // Designs without a case study keep the original centred layout.
-    return (
-        <div className="design-details flex flex-col items-center pt-10 md:pt-0 px-5 md:px-10 min-h-[80vh]">
-            <div className="flex flex-col items-center p-5 md:p-8 md:px-10 rounded-xl min-w-[90%]">
-                <h1 className="text-3xl">{design.title}</h1>
-
-                <div className="px-3 mt-4 md:mt-2 flex flex-col items-center w-[85vw] md:w-[55vw] mb-10 md:mb-0">
-                    <p className="text-center text-sm md:text-md opacity-80 leading-relaxed">{design.longDescription}</p>
-                    <div className="design-tags flex justify-center items-center gap-2 mt-4 text-sm flex-wrap">
-                        {design.startDate && <span className="opacity-80 mr-1">{formatDates(design)}</span>}
-                        {design.tags.map((tag) => <p key={tag}>{tag}</p>)}
-                    </div>
-                </div>
-
-                {design.links?.length > 0 && <CaseStudyLinks links={design.links} className="mb-8" />}
-
-                <Gallery
-                    images={imagesOf(design)}
-                    title={design.title}
-                    className="w-[90vw]"
-                    swiperClassName="h-[50vh] md:h-[70vh]"
-                />
-            </div>
-        </div>
-    )
+    return <CaseStudyPage design={design} />
 }
 
 // Work without its own images list shows its cover image.
@@ -72,21 +43,21 @@ function formatDates({ startDate, endDate }) {
     return `${start} to ${end}`
 }
 
-// Facts for a project that has no written case study yet. Role and team show once they're filled in.
-function projectFacts(project) {
+// Facts for work that has no written case study yet. Role and team show once they're filled in.
+function defaultFacts(item) {
     return [
-        project.role && { label: "Role", value: project.role },
-        project.startDate && { label: "Timeline", value: formatDates(project) },
-        project.tags?.length > 0 && { label: "Tools", value: project.tags.join(", ") },
-        project.team && { label: "Team", value: project.team },
+        item.role && { label: "Role", value: item.role },
+        item.startDate && { label: "Timeline", value: formatDates(item) },
+        item.tags?.length > 0 && { label: "Tools", value: item.tags.join(", ") },
+        item.team && { label: "Team", value: item.team },
     ].filter(Boolean)
 }
 
 // A case study reads like an article: one centred reading column for the title, links,
 // facts and story, with the gallery allowed to run a little wider.
 function CaseStudyPage({ design }) {
-    // A project's written case study can add sections without restating its facts and links.
-    const { sections = [], facts = projectFacts(design), links = design.links ?? [] } = design.caseStudy ?? {}
+    // A written case study can add sections without restating the entry's facts and links.
+    const { sections = [], facts = defaultFacts(design), links = design.links ?? [] } = design.caseStudy ?? {}
     const summary = [].concat(design.longDescription).join(" ")
 
     return (
@@ -101,7 +72,9 @@ function CaseStudyPage({ design }) {
                     images={imagesOf(design)}
                     title={design.title}
                     className="w-full"
-                    swiperClassName="h-[min(45vh,340px)] md:h-[min(56vh,500px)]"
+                    swiperClassName={design.type === "design"
+                        ? "h-[min(55vh,420px)] md:h-[min(70vh,640px)]"
+                        : "h-[min(45vh,340px)] md:h-[min(56vh,500px)]"}
                 />
             </div>
 
