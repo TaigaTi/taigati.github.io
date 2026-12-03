@@ -12,7 +12,7 @@ const ISSUER_LOGOS = {
     "Scrimba": "assets/issuers/scrimba.webp",
     "SoloLearn": "assets/issuers/sololearn.webp",
     "Udemy": "assets/issuers/udemy.webp",
-    "FST, UWI": "assets/logos/uwi.png",
+    "FST, UWI": "assets/logos/uwi.webp",
     "Microsoft UK and UWI": "assets/issuers/microsoft.webp",
     "National Independence Festival of Creative Arts": "assets/issuers/ncf.webp",
     "Zindi": "assets/issuers/zindi.webp",
