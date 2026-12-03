@@ -68,7 +68,7 @@ const designs = [
         categories: ["Engineering"],
         shortDescription: "A Chrome extension that fills government test forms in seconds",
         longDescription: ["A Chrome extension I built to fill Government of Barbados forms with realistic test data in seconds instead of minutes."],
-        cardImage: "assets/designs/form-filler/form-filler-one-click.webp",
+        cardImage: "assets/designs/form-filler/form-filler-cover.webp",
         images: [
             "assets/designs/form-filler/form-filler-one-click.webp",
             "assets/designs/form-filler/form-filler-test-validation.webp",
