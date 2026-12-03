@@ -10,7 +10,7 @@ It covers experience, projects, design work, and awards & certificates.
 - Tailwind CSS plus component stylesheets in `src/styles/`
 - Material UI for the mobile menu drawer and certificate viewer
 - AOS for scroll animations
-- Hosted on GitHub Pages from the `gh-pages` branch
+- Hosted on GitHub Pages, deployed by GitHub Actions on every push to `main` (`.github/workflows/deploy.yml`)
 
 ## Project structure
 
@@ -40,5 +40,4 @@ Issuer logos for awards and certificates are mapped by issuer name in `src/compo
 npm start        # dev server at http://localhost:3000
 npm test         # run tests
 npm run build    # production build into build/
-npm run deploy   # build and publish to the gh-pages branch
 ```
