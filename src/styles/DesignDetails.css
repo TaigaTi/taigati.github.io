@@ -91,7 +91,8 @@
 }
 
 /* Case study pages: a single centred reading column. */
-.case-study {
+.case-study,
+.design-details {
     --cs-iris: #7052db;
     --cs-iris-hover: #5d42c4;
     --cs-lilac: #b9a8ff;
