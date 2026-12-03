@@ -130,10 +130,10 @@ const designs = [
         categories: ["Engineering", "Design"],
         shortDescription: "A design adapter that let government forms render in any design system",
         longDescription: ["A design adapter that let the Government of Barbados forms platform render in any agency's design system."],
-        cardImage: "assets/designs/govbb-forms/govbb-forms-environmental-health.webp",
+        cardImage: "assets/designs/govbb-forms/govbb-forms-food-business-licence.webp",
         images: [
+            "assets/designs/govbb-forms/govbb-forms-food-business-licence.webp",
             "assets/designs/govbb-forms/govbb-forms-environmental-health.webp",
-            "assets/designs/govbb-forms/govbb-forms.webp",
         ],
         prototype: "",
         tags: ["TypeScript", "CSS", "Design Systems"],
