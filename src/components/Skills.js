@@ -17,7 +17,7 @@ const designTools = [
     { name: 'Figma', src: 'assets/design-tools/figma.svg' },
     { name: 'Illustrator', src: 'assets/design-tools/illustrator.png' },
     { name: 'Procreate', src: 'assets/design-tools/procreate.webp' },
-    { name: 'Canva', src: 'assets/design-tools/canva.png' },
+    { name: 'Canva', src: 'assets/design-tools/canva.webp' },
     { name: 'Lightroom', src: 'assets/design-tools/lightroom.png' },
     { name: 'Photoshop', src: 'assets/design-tools/photoshop.svg' },
 ]

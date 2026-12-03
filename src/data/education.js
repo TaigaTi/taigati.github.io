@@ -5,7 +5,7 @@ const education = [
         startDate: "Sep 2021",
         endDate: "May 2025",
         location: "GPA: 3.89",
-        logo: "assets/logos/uwi.png",
+        logo: "assets/logos/uwi.webp",
         highlights: [
             "Graduated with First Class Honours (GPA 3.89)",
             "Vice President (Jan–May 2025) and Secretary (Sep 2023–Jan 2025) of the Computer Science Society, Faculty of Science and Technology",
