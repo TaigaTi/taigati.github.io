@@ -1,0 +1,196 @@
+/* Full-screen image viewer opened from the design galleries. */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(10, 6, 24, 0.94);
+    color: #e4dfff;
+    overflow: hidden;
+}
+
+.lightbox::backdrop {
+    background: rgba(10, 6, 24, 0.6);
+}
+
+.lightbox-toolbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(to bottom, rgba(10, 6, 24, 0.85), transparent);
+    pointer-events: none;
+}
+
+.lightbox-toolbar > * {
+    pointer-events: auto;
+}
+
+.lightbox-counter {
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.8;
+}
+
+.lightbox-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.lightbox-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(185, 168, 255, 0.45);
+    background-color: rgba(20, 14, 44, 0.7);
+    color: #e4dfff;
+    font-size: 1rem;
+    transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+.lightbox-button:hover:not(:disabled) {
+    background-color: rgba(112, 82, 219, 0.45);
+    border-color: #b9a8ff;
+}
+
+.lightbox-close {
+    margin-left: 0.4rem;
+    font-size: 1.2rem;
+}
+
+.lightbox-zoom-level {
+    min-width: 3.75rem;
+    height: 2.75rem;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    color: #e4dfff;
+}
+
+.lightbox-zoom-level:hover:not(:disabled) {
+    background-color: rgba(112, 82, 219, 0.3);
+}
+
+.lightbox button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.lightbox-button:focus-visible,
+.lightbox-zoom-level:focus-visible {
+    outline: 2px solid #b9a8ff;
+    outline-offset: 2px;
+}
+
+.lightbox-stage {
+    position: absolute;
+    inset: 4rem 0 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+}
+
+.lightbox-image {
+    max-width: calc(100% - 2rem);
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 0.5rem;
+    transform-origin: center;
+    cursor: zoom-in;
+    will-change: transform;
+}
+
+.lightbox-stage.is-zoomed .lightbox-image {
+    cursor: grab;
+}
+
+.lightbox-stage.is-zoomed .lightbox-image:active {
+    cursor: grabbing;
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+}
+
+.lightbox-prev {
+    left: 1rem;
+}
+
+.lightbox-next {
+    right: 1rem;
+}
+
+.lightbox-hint {
+    position: absolute;
+    bottom: 0.9rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.8rem;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@media (max-width: 640px) {
+    .lightbox-nav {
+        top: auto;
+        bottom: 0.5rem;
+        transform: none;
+    }
+
+    .lightbox-stage {
+        inset: 4rem 0 4rem;
+    }
+
+    .lightbox-hint {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lightbox-button {
+        transition: none;
+    }
+}
+
+/* The image buttons that open the viewer. */
+.zoomable {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    border-radius: 0.75rem;
+    cursor: zoom-in;
+}
+
+.zoomable:focus-visible {
+    outline: 2px solid #b9a8ff;
+    outline-offset: 4px;
+}
+
+/* In the carousel only the centred slide opens the viewer; the others slide into place. */
+.swiper-slide:not(.swiper-slide-active) .zoomable {
+    cursor: inherit;
+}
