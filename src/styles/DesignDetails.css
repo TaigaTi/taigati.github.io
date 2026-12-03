@@ -12,3 +12,143 @@
     justify-content: center !important;
     align-items: center !important;
 }
+
+/* Case study pages: a single centred reading column. */
+.case-study {
+    --cs-iris: #7052db;
+    --cs-iris-hover: #5d42c4;
+    --cs-lilac: #b9a8ff;
+    --cs-mist: #e4dfff;
+}
+
+.case-study-title {
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+.case-study-lede {
+    margin-top: 1rem;
+    max-width: 60ch;
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    line-height: 1.6;
+    color: var(--cs-mist);
+}
+
+.case-study-column {
+    max-width: 44rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Facts sit in one quiet row between the links and the story, ruled off above and below. */
+.case-study-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+    margin-top: 2rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid rgba(185, 168, 255, 0.2);
+    border-bottom: 1px solid rgba(185, 168, 255, 0.2);
+}
+
+@media (min-width: 768px) {
+    .case-study-facts {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.case-study-story {
+    margin-top: 3rem;
+}
+
+.case-study-facts dt {
+    font-size: 0.85rem;
+    color: var(--cs-lilac);
+}
+
+.case-study-facts dd {
+    margin-top: 0.2rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.case-study-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.case-study-link-primary,
+.case-study-link-secondary {
+    display: inline-flex;
+    justify-content: center;
+    padding: 0.65rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.case-study-link-primary {
+    background-color: var(--cs-iris);
+}
+
+.case-study-link-primary:hover {
+    background-color: var(--cs-iris-hover);
+}
+
+.case-study-link-secondary {
+    border: 1px solid rgba(185, 168, 255, 0.45);
+    color: var(--cs-mist);
+}
+
+.case-study-link-secondary:hover {
+    border-color: var(--cs-lilac);
+}
+
+.case-study-link-primary:focus-visible,
+.case-study-link-secondary:focus-visible {
+    outline: 2px solid var(--cs-lilac);
+    outline-offset: 3px;
+}
+
+.case-study-story section + section {
+    margin-top: 3.5rem;
+}
+
+.case-study-story h2 {
+    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+}
+
+.case-study-story p {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--cs-mist);
+    opacity: 0.88;
+}
+
+.case-study-story p + p {
+    margin-top: 1rem;
+}
+
+.case-study-story img {
+    display: block;
+    max-width: 100%;
+    max-height: 70vh;
+    margin-top: 1.75rem;
+    border-radius: 0.75rem;
+    object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .case-study-link-primary,
+    .case-study-link-secondary {
+        transition: none;
+    }
+}
