@@ -9,15 +9,28 @@
 # branch's <branch>--<site>.netlify.app build will stay up.
 # The token has access to the whole Netlify account, so give it an expiry date.
 #
-# pull_request_target runs this file as it is on main, so a PR can't change it to
-# leak the token, and fork PRs get the secret too. That is safe only because the
-# job never checks out or runs PR code: keep it that way.
+# Uses pull_request, not pull_request_target: GitHub blocks pull_request_target on
+# public repos by default. So fork and Dependabot PRs (which get no Actions secrets)
+# are skipped, and a PR closed without merging runs the workflow as edited on its
+# branch, so anyone who can push a branch could edit it to read the token. Never
+# check out or run PR code in this job.
+#
+# GitHub doesn't run pull_request workflows for a PR with merge conflicts, so a
+# conflicting PR closed without merging isn't cleaned up either. For those, and
+# PRs closed before this existed, run this workflow from the Actions tab and give
+# it the PR number.
 
 name: Clean up Netlify previews
 
 on:
-  pull_request_target:
+  pull_request:
     types: [closed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Closed PR whose deploy previews to delete
+        required: true
+        type: number
 
 permissions: {}
 
@@ -30,10 +43,14 @@ jobs:
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
         run: |
           set -euo pipefail
           shopt -s inherit_errexit
+          if ! [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]; then
+            echo "::error::PR number must be a whole number, got '$PR_NUMBER'."
+            exit 1
+          fi
           if [ -z "${NETLIFY_AUTH_TOKEN}" ] || [ -z "${NETLIFY_SITE_ID}" ]; then
             echo "::warning::NETLIFY_AUTH_TOKEN or NETLIFY_SITE_ID is not set; skipping cleanup."
             exit 0
