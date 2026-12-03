@@ -69,9 +69,11 @@ const designs = [
         categories: ["Engineering"],
         shortDescription: "A Chrome extension that fills government test forms in seconds",
         longDescription: ["A Chrome extension I built to fill Government of Barbados forms with realistic test data in seconds instead of minutes."],
-        cardImage: "assets/designs/govbb-forms/govbb-forms-hairdresser-licence.webp",
+        cardImage: "assets/designs/form-filler/form-filler.webp",
         images: [
-            "assets/designs/govbb-forms/govbb-forms-hairdresser-licence.webp",
+            "assets/designs/form-filler/form-filler.webp",
+            "assets/designs/form-filler/form-filler-test-mode.webp",
+            "assets/designs/form-filler/form-filler-popup.webp",
         ],
         prototype: "",
         tags: ["TypeScript", "Chrome Extension", "Testing"],
@@ -101,6 +103,8 @@ const designs = [
                     paragraphs: [
                         "Filling a form correctly only tests half of it. Test validation mode fills fields with data that should fail, one rule at a time: wrong format, too short, too long, out of range, then empty. That way you can check every error message a form can show.",
                     ],
+                    image: "assets/designs/form-filler/form-filler-test-mode.webp",
+                    imageAlt: "The hairdresser licence form after a test validation fill, showing the error summary and an invalid first name with its error message",
                 },
                 {
                     title: "Keeping it safe",

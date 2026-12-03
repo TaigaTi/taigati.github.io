@@ -23,7 +23,7 @@ function NavBar(path) {
         {
             id: 3,
             url: '/work',
-            text: 'Work',
+            text: 'My Work',
             icon: 'fa-briefcase',
         },
         {

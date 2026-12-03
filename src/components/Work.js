@@ -29,11 +29,11 @@ function Work() {
     return (
         <div className="projects flex flex-col items-center pb-10 sm:p-10 min-h-[100vh]">
             <div className="pb-2 px-6 text-center">
-                <h1 className="text-3xl md:text-5xl pt-10">Work</h1>
+                <h1 className="text-3xl md:text-5xl pt-10">My Work</h1>
                 <p className="py-3 opacity-70">Case studies, engineering projects and design work.</p>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-2 px-6 pt-2" role="group" aria-label="Filter work">
+            <div className="flex flex-wrap justify-center gap-2 px-6 pt-2" role="group" aria-label="Filter my work">
                 {filters.map((f) => (
                     <button
                         key={f.value}
