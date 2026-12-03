@@ -2,6 +2,7 @@ const designs = [
     {
         id: 9,
         title: "GOV.BB Design System",
+        startDate: "2026-06",
         categories: ["Engineering", "Design"],
         shortDescription: "Documentation site and AI accessibility tools for the Government of Barbados design system",
         longDescription: ["The documentation site and AI accessibility tools for the design system behind Government of Barbados digital services."],
@@ -26,15 +27,15 @@ const designs = [
                 {
                     title: "The problem",
                     paragraphs: [
-                        "The GOV.BB Design System already had a documentation site, built in Storybook by the team. But the design system was growing and changing quickly, and the docs needed room to grow with it.",
-                        "Teams across government needed one place where a designer or developer could see each component working, copy the code and understand when to use it.",
+                        "The GOV.BB Design System already had a documentation site that the team had built in Storybook. But as the design system grew and changed quickly, the docs needed more room to grow with it.",
+                        "Designers and developers across government needed one place to see each component working, copy its code and understand when to use it.",
                     ],
                 },
                 {
                     title: "Rebuilding the documentation site",
                     paragraphs: [
-                        "I set up a new documentation site in Astro. We wanted it to work like the GOV.UK Design System site, with separate sections, live previews next to the code and longer guidance on when to use each component, and Storybook couldn't give us that structure. I recorded the decision in the repo so the team could see why.",
-                        "I built the first version of the live preview with code tabs below it, and added site-wide search with Pagefind, so people can jump straight to what they need.",
+                        "We wanted the docs to work like the GOV.UK Design System site, with separate sections, live previews next to the code and longer guidance on when to use each component. Storybook couldn't give us that structure, so I set up a new documentation site in Astro and recorded the decision in the repo so that the team could see the reasoning.",
+                        "For the first version, I built the live preview with code tabs beneath it and added site-wide search with Pagefind, so that people can jump straight to what they need.",
                     ],
                     image: "assets/designs/govbb-design-system/govbb-design-system-date-input.webp",
                     imageAlt: "The date input page, with a live preview of the day, month and year fields, Preview and Code tabs, and usage guidance below",
@@ -42,8 +43,8 @@ const designs = [
                 {
                     title: "Making accessibility checks part of the work",
                     paragraphs: [
-                        "Our target is WCAG 2.2 AA. I wrote the accessibility page that states it, then built two AI skills that hold AI-assisted work to the same standard: one reviews pages against WCAG 2.2 AA, and one checks that new interfaces use the design system properly.",
-                        "The accessibility review runs real browser checks with Playwright and axe-core, and keeps verified findings separate from judgement calls that need a person. My first version summarised each criterion by hand, and some summaries drifted from the standard. I changed it to build its checklist from the WCAG specification itself, so it stays correct when the standard changes.",
+                        "Our target is WCAG 2.2 AA, set out on the accessibility page I wrote. To hold AI-assisted work to the same standard, I built two AI skills: one reviews pages against WCAG 2.2 AA, and the other checks that new interfaces use the design system properly.",
+                        "The accessibility review runs real browser checks with Playwright and axe-core, keeping verified findings separate from judgement calls that need a person. In the first version each criterion was summarised by hand, and some of those summaries drifted from the standard. Building the checklist from the WCAG specification itself fixed that, and it now stays correct when the standard changes.",
                     ],
                     image: "assets/designs/govbb-design-system/govbb-design-system-accessibility-review.webp",
                     imageAlt: "The accessibility review skill page, showing its status, what it needs to run and when to use it",
@@ -51,8 +52,8 @@ const designs = [
                 {
                     title: "Outcome",
                     paragraphs: [
-                        "The design system is live at design-system.service.alpha.gov.bb, and teams can add the two AI skills I built to their own services.",
-                        "I still work on the components themselves, most recently a filter component and fixes for mobile, like opening the numeric keypad on number fields and keeping controls usable at 320 pixels wide.",
+                        "The design system is live at design-system.service.alpha.gov.bb, and teams can add both AI skills to their own services.",
+                        "My work on the components themselves continues, most recently a filter component and mobile fixes like opening the numeric keypad on number fields and keeping controls usable at 320 pixels wide.",
                     ],
                 },
             ],
@@ -65,6 +66,8 @@ const designs = [
     {
         id: 11,
         title: "Form Filler",
+        startDate: "2026-05",
+        endDate: "2026-06",
         categories: ["Engineering"],
         shortDescription: "A Chrome extension that fills government test forms in seconds",
         longDescription: ["A Chrome extension I built to fill Government of Barbados forms with realistic test data in seconds instead of minutes."],
@@ -88,14 +91,14 @@ const designs = [
                 {
                     title: "The problem",
                     paragraphs: [
-                        "Testing a government form by hand took 3 to 5 minutes per page. Once the GOV.BB forms renderer was built, I needed to check forms again after every change, and filling them in by hand didn't scale.",
+                        "Testing a government form by hand took 3 to 5 minutes per page. Once the GOV.BB forms renderer was built, every change meant checking forms again, and filling them in by hand didn't scale.",
                     ],
                 },
                 {
                     title: "How it works",
                     paragraphs: [
-                        "Form Filler is a Chrome extension that fills a whole form in 10 to 30 seconds per page, from a toolbar button or a keyboard shortcut.",
-                        "It reads each field's label and generates realistic Barbadian data, like 1-246 phone numbers, BB postcodes, national ID numbers and NIS numbers. It handles split day, month and year date fields, reuses the same email for confirm email fields, and respects each field's length and pattern rules. If a form still shows a validation error after filling, it reads the error and fixes the value.",
+                        "Form Filler is a Chrome extension that fills a whole form in 10 to 30 seconds per page, started from a toolbar button or a keyboard shortcut.",
+                        "Working from each field's label, it generates realistic Barbadian data such as 1-246 phone numbers, BB postcodes, national ID numbers and NIS numbers. Split day, month and year date fields are handled, confirm email fields reuse the same address, and every value respects the field's length and pattern rules. If a validation error still shows after filling, the extension reads it and corrects the value.",
                     ],
                     image: "assets/designs/form-filler/form-filler-filled.webp",
                     imageAlt: "A sample form after one fill, with a name, a split day, month and year date of birth and an ID number in the Barbados format",
@@ -103,7 +106,7 @@ const designs = [
                 {
                     title: "Testing the error states",
                     paragraphs: [
-                        "Filling a form correctly only tests half of it. Test validation mode fills fields with data that should fail, one rule at a time: wrong format, too short, too long, out of range, then empty. That way you can check every error message a form can show.",
+                        "Filling a form correctly only tests half of it. Test validation mode fills fields with data that should fail, breaking one rule at a time: wrong format, too short, too long, out of range, then empty. That makes it possible to check every error message a form can show.",
                     ],
                     image: "assets/designs/form-filler/form-filler-test-validation.webp",
                     imageAlt: "Three test validation fills of the same form, breaking a different rule each time: invalid format, below minimum length and above maximum length",
@@ -111,8 +114,8 @@ const designs = [
                 {
                     title: "Keeping it safe",
                     paragraphs: [
-                        "My first version used AI for fields it didn't recognise. It rarely helped, and a key bundled in the extension could be pulled out by anyone who installed it. I removed it, and now all data is generated on the device with no network requests.",
-                        "I also limited it to gov.bb sites, and made phone numbers pass the same validator the forms use, not just look right.",
+                        "The first version called an AI model for fields it didn't recognise. It rarely helped, and a key bundled in the extension could be pulled out by anyone who installed it, so I removed it. All data is now generated on the device with no network requests.",
+                        "The extension only runs on gov.bb sites, and phone numbers have to pass the same validator the forms use instead of just looking right.",
                     ],
                 },
                 {
@@ -130,6 +133,8 @@ const designs = [
     {
         id: 10,
         title: "GOV.BB Forms Design Adapter",
+        startDate: "2026-04",
+        endDate: "2026-04",
         categories: ["Engineering", "Design"],
         shortDescription: "A design adapter that let government forms render in any design system",
         longDescription: ["A design adapter that let the Government of Barbados forms platform render in any agency's design system."],
@@ -157,8 +162,8 @@ const designs = [
                 {
                     title: "The design adapter",
                     paragraphs: [
-                        "My team wanted to fix that and I was responsible for separating what a form does from how it looks. I changed the renderer so that it outputs clean HTML with a stable hook on every part of a form. Each design system is then a single CSS module that styles those hooks, and an environment setting picks which one to use.",
-                        "I set it up with three: one for the GOV.BB Design System using tokens from our design library, a basic starter system, and a template with commented placeholders. I also documented the exact HTML each field type produces, so that a designer could style a form without reading the renderer code.",
+                        "My team wanted to fix that and I was responsible for separating what a form does from how it looks. The renderer now outputs clean HTML with a stable hook on every part of a form. Each design system is a single CSS module that styles those hooks, and an environment setting picks which one to use.",
+                        "It came with three: one for the GOV.BB Design System using tokens from our design library, a basic starter system, and a template with commented placeholders. Alongside them, I documented the exact HTML each field type produces so that a designer could style a form without reading the renderer code.",
                     ],
                 },
                 {
@@ -174,8 +179,71 @@ const designs = [
         },
     },
     {
+        id: 12,
+        title: "Battle of the Algorithms",
+        startDate: "2025-03",
+        endDate: "2025-06",
+        categories: ["Engineering", "Design"],
+        shortDescription: "A two-week AI coding tournament where developers programmed snakes to battle live",
+        longDescription: ["An AI coding tournament I organised, built and hosted, where developers programmed snakes to compete in a live knockout tournament."],
+        cardImage: "assets/designs/battle-of-the-algorithms/battle-of-the-algorithms-cover.webp",
+        images: [
+            "assets/designs/battle-of-the-algorithms/battle-of-the-algorithms.webp",
+            "assets/designs/battle-of-the-algorithms/battle-of-the-algorithms-contestants.webp",
+            "assets/designs/battle-of-the-algorithms/battle-of-the-algorithms-bracket.webp",
+            "assets/designs/battle-of-the-algorithms/battle-of-the-algorithms-winner.webp",
+        ],
+        prototype: "",
+        tags: ["Python", "Pygame", "Game Development"],
+        caseStudy: {
+            facts: [
+                { label: "Role", value: "Organiser, game developer and host" },
+                { label: "Timeline", value: "March to June 2025" },
+                { label: "Tools", value: "Python, Pygame" },
+                { label: "Team", value: "Solo, with 7 competitors" },
+            ],
+            sections: [
+                {
+                    title: "The idea",
+                    paragraphs: [
+                        "Battle of the Algorithms started as a fun challenge to build community around Technically Ti. Developers had two weeks to program an AI snake, and then their snakes faced each other live in a knockout tournament.",
+                        "From organising it and building the game to writing the docs and hosting the stream, I ran the whole thing on my own.",
+                    ],
+                },
+                {
+                    title: "Building the game",
+                    paragraphs: [
+                        "The game is built in Pygame. Each snake moves around a grid of random obstacles, collecting apples while avoiding walls, obstacles and the other snake, with three apples on the board at all times. Rounds last five minutes, and a tied score sends the round to Sudden Death, where the board clears and the first snake to reach a single apple wins.",
+                        "To put everyone on equal footing, every competitor got the same game and the same controller API, so their code only needed one function that takes in the game state and returns a direction. Along with the competition brief, API docs and algorithm guidelines, I wrote a policy on AI coding tools: they were allowed, as long as you understood and could stand behind every line you submitted.",
+                    ],
+                },
+                {
+                    title: "A decision I'm proud of",
+                    paragraphs: [
+                        "The decision I'm proudest of is how each snake gets its time to think. Every snake's code runs in its own thread, and both receive the same snapshot of the board at the same moment, so neither gains an advantage from moving first. A snake has 50 milliseconds to choose a direction, and if it takes longer it keeps moving the way it was going.",
+                        "That kept every match fair and meant a slow or stuck algorithm could never freeze the stream for everyone else.",
+                    ],
+                    image: "assets/designs/battle-of-the-algorithms/battle-of-the-algorithms-timelimit.webp",
+                    imageAlt: "Tournament rules slide: each algorithm must return a valid decision in under 50ms, or the snake continues in the same direction",
+                },
+                {
+                    title: "Tournament night",
+                    paragraphs: [
+                        "Of the 8 developers I invited, 7 were able to compete on the night. On June 14, 2025, their snakes went head to head in best-of-3 brackets, streamed live on Technically Ti with me running the game and hosting on my own. Thelema took the crown.",
+                    ],
+                },
+            ],
+            links: [
+                { label: "Watch the live tournament", url: "https://www.youtube.com/watch?v=jBTWFnLSXlM" },
+                { label: "View code on GitHub", url: "https://github.com/TaigaTi/Battle-of-the-Algorithms-I" },
+            ],
+        },
+    },
+    {
         id: 1,
         title: "JobWize",
+        startDate: "2024-03",
+        endDate: "2024-07",
         categories: ["Design", "Engineering"],
         links: [
             { label: "View prototype", url: "https://www.figma.com/proto/omHDfhqrWlSvejzwmBXT9n/JobWize?node-id=8-41&node-type=FRAME&t=ixY3A49jXTDsM8BZ-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=8%3A41" },
@@ -200,6 +268,8 @@ const designs = [
     {
         id: 2,
         title: "Pellucid Web",
+        startDate: "2024-06",
+        endDate: "2025-01",
         categories: ["Design", "Engineering"],
         links: [
             { label: "Visit live site", url: "https://pellucidit.com/" },
@@ -222,6 +292,8 @@ const designs = [
     }, {
         id: 3,
         title: "FST Handbooks",
+        startDate: "2023-07",
+        endDate: "2023-08",
         shortDescription: "Handbooks for the Faculty of Science & Technology",
         longDescription: [
             "This project involved the creation of three distinct and visually appealing covers for the Faculty of Science & Technology (FST) at the University of the West Indies, Cave Hill Campus."
@@ -239,6 +311,8 @@ const designs = [
     }, {
         id: 4,
         title: "Recall Rumble",
+        startDate: "2024-01",
+        endDate: "2024-10",
         categories: ["Design", "Engineering"],
         links: [
             { label: "Play the game", url: "https://taigati.github.io/Recall-Rumble/" },
@@ -259,6 +333,8 @@ const designs = [
     }, {
         id: 5,
         title: "Querencia Studios",
+        startDate: "2021",
+        endDate: "2021",
         shortDescription: "Branding, marketing materials and video editing for Querencia Studios",
         longDescription: [
             "Branding, marketing materials and video editing for Querencia Studios."],
@@ -275,6 +351,8 @@ const designs = [
     }, {
         id: 6,
         title: "CSS - UWI (FST)",
+        startDate: "2023-09",
+        endDate: "2025-05",
         shortDescription: "Branding and marketing materials for Computer Science Society",
         longDescription: [
             "Branding and marketing materials for Computer Science Society, Faculty of Science and Technology at the University of the West Indies, Cave Hill."],
@@ -291,6 +369,8 @@ const designs = [
     }, {
         id: 7,
         title: "The Document Place",
+        startDate: "2021",
+        endDate: "2021",
         shortDescription: "Branding and marketing materials for The Document Place",
         longDescription: [
             "Branding and marketing materials for The Document Place."],
@@ -308,6 +388,8 @@ const designs = [
     {
         id: 8,
         title: "Academic Link-Edu",
+        startDate: "2022-08",
+        endDate: "2023-04",
         shortDescription: "Logo creation, branding and marketing materials for Academic Link-Edu",
         longDescription: [
             "Logo creation, branding and marketing materials for Academic Link-Edu."],
