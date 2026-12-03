@@ -41,7 +41,7 @@ function CaseStudyPage({ design }) {
 
     return (
         <article className="case-study w-full max-w-5xl mx-auto px-5 md:px-10 pt-10 md:pt-8 pb-24 text-start">
-            <header className="case-study-column">
+            <header className="case-study-column text-center">
                 <h1 className="case-study-title">{design.title}</h1>
                 <p className="case-study-lede">{summary}</p>
             </header>
