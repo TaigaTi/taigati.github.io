@@ -1,9 +1,8 @@
 // Everything on the Work page, in the order it appears there: case studies, then projects, then designs.
 //
-// Every card opens its own page at /work/<id>. type decides how the page looks and which filter shows it:
-//   "case-study"  the written caseStudy sections
-//   "design"      the image gallery from images
-//   "project"     the same layout as a design, with the cover image when there's no images list
+// Every card opens its own page at /work/<id>. An entry with a caseStudy gets the article layout; the rest get
+// the gallery, showing images or, without them, the cover image.
+// type ("case-study", "design" or "project") drives the Case studies filter on the Work page.
 // categories drive the Engineering and Design filters on the Work page.
 // startDate and endDate ("2026-06" or "2021") order the home page's latest work; leave out endDate while it's ongoing.
 const work = [

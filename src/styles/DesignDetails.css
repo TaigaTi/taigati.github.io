@@ -90,7 +90,7 @@
     }
 }
 
-/* Case study pages: a single centred reading column. */
+/* Colours for the link buttons, which case study and gallery pages share. */
 .case-study,
 .design-details {
     --cs-iris: #7052db;
@@ -99,6 +99,7 @@
     --cs-mist: #e4dfff;
 }
 
+/* Case study pages: a single centred reading column. */
 .case-study-title {
     font-size: clamp(1.875rem, 3.2vw, 2.5rem);
     font-weight: 600;
