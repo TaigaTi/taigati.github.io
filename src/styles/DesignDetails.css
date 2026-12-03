@@ -90,14 +90,16 @@
     }
 }
 
-/* Case study pages: a single centred reading column. */
-.case-study {
+/* Colours for the link buttons, which case study and gallery pages share. */
+.case-study,
+.design-details {
     --cs-iris: #7052db;
     --cs-iris-hover: #5d42c4;
     --cs-lilac: #b9a8ff;
     --cs-mist: #e4dfff;
 }
 
+/* Case study pages: a single centred reading column. */
 .case-study-title {
     font-size: clamp(1.875rem, 3.2vw, 2.5rem);
     font-weight: 600;

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom"
 import work from "../data/work"
 import Error from "./Error"
 import ImageLightbox from "./ImageLightbox"
+import "../styles/DesignCard.css"
 import "../styles/DesignDetails.css"
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, EffectCoverflow, Keyboard } from "swiper/modules";
@@ -13,7 +14,7 @@ const prefersReducedMotion = () =>
 
 function DesignDetails() {
     const id = parseInt(window.location.href.split("/").pop())
-    const design = work.find((item) => item.id === id && item.type !== "project")
+    const design = work.find((item) => item.id === id)
 
     if (!design) {
         return <Error />
@@ -23,7 +24,7 @@ function DesignDetails() {
         return <CaseStudyPage design={design} />
     }
 
-    // Gallery-only designs keep their original centred layout.
+    // Designs and projects without a case study keep the original centred layout.
     return (
         <div className="design-details flex flex-col items-center pt-10 md:pt-0 px-5 md:px-10 min-h-[80vh]">
             <div className="flex flex-col items-center p-5 md:p-8 md:px-10 rounded-xl min-w-[90%]">
@@ -31,12 +32,16 @@ function DesignDetails() {
 
                 <div className="px-3 mt-4 md:mt-2 flex flex-col items-center w-[85vw] md:w-[55vw] mb-10 md:mb-0">
                     <p className="text-center text-sm md:text-md opacity-80 leading-relaxed">{design.longDescription}</p>
+                    <div className="design-tags flex justify-center items-center gap-2 mt-4 text-sm flex-wrap">
+                        {design.startDate && <span className="opacity-80 mr-1">{formatDates(design)}</span>}
+                        {design.tags.map((tag) => <p key={tag}>{tag}</p>)}
+                    </div>
                 </div>
 
                 {design.links?.length > 0 && <CaseStudyLinks links={design.links} className="mb-8" />}
 
                 <Gallery
-                    images={design.images}
+                    images={design.images ?? [design.image]}
                     title={design.title}
                     className="w-[90vw]"
                     swiperClassName="h-[50vh] md:h-[70vh]"
@@ -44,6 +49,24 @@ function DesignDetails() {
             </div>
         </div>
     )
+}
+
+// "2024-03" or "2021" -> "March 2024" or "2021".
+function formatMonth(date) {
+    const [year, month] = date.split("-")
+    if (!month) return year
+    return new Date(Number(year), Number(month) - 1).toLocaleString("en-GB", { month: "long", year: "numeric" })
+}
+
+// "March to July 2024", "June 2024 to January 2025", "June 2025", or "June 2026 to now" while ongoing.
+function formatDates({ startDate, endDate }) {
+    if (!endDate) return `${formatMonth(startDate)} to now`
+    if (startDate === endDate) return formatMonth(startDate)
+    const start = formatMonth(startDate)
+    const end = formatMonth(endDate)
+    const [startMonth, startYear] = start.split(" ")
+    if (startYear && startYear === end.split(" ")[1]) return `${startMonth} to ${end}`
+    return `${start} to ${end}`
 }
 
 // A case study reads like an article: one centred reading column for the title, links,

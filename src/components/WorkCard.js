@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import '../styles/DesignCard.css'
 
-// A card for a piece of work. Case studies and designs open their own page; projects open their first link in a new tab.
+// A card for a piece of work. Every card opens the work's own page, which carries its external links.
 function WorkCard({ item }) {
     const content = (
         <>
@@ -18,15 +18,7 @@ function WorkCard({ item }) {
         </>
     )
 
-    if (item.type !== "project") {
-        return <Link className="design-card container text-start" to={`/work/${item.id}`}>{content}</Link>
-    }
-    return (
-        <a className="design-card container text-start" href={item.links[0].url} target="_blank" rel="noopener noreferrer">
-            {content}
-            <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-    )
+    return <Link className="design-card container text-start" to={`/work/${item.id}`}>{content}</Link>
 }
 
 export default WorkCard
