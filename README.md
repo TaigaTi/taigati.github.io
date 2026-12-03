@@ -19,8 +19,8 @@ public/
   assets/            images, logos, certificates, resume PDF
   CNAME              custom domain (kept here so every deploy includes it)
 src/
-  components/        pages (Home, Projects, Designs, Awards, Contact) and cards
-  data/              content: experience, projects, designs, awards
+  components/        pages (Home, Work, Awards, Contact) and cards
+  data/              content: experience, work, awards
   styles/            per-component CSS
 ```
 
@@ -29,8 +29,7 @@ Most content changes only touch `src/data/`:
 | File | What it holds |
 |---|---|
 | `experience.js` | Roles, dates, logos and the expandable highlights |
-| `projects.js` | Project cards and links |
-| `designs.js` | Design case studies and their images |
+| `work.js` | Case studies, designs and projects. `type` sets what a card opens, `categories` drive the Work page filters, and `startDate`/`endDate` pick the home page's latest three |
 | `awards.js` | Awards and certificates. Optional `image` opens a viewer; optional `url` adds a Verify link |
 
 Issuer logos for awards and certificates are mapped by issuer name in `src/components/AwardCard.js`; issuers without a logo fall back to the generic icon.
