@@ -76,8 +76,8 @@ function formatDates({ startDate, endDate }) {
 function projectFacts(project) {
     return [
         project.role && { label: "Role", value: project.role },
-        { label: "Timeline", value: formatDates(project) },
-        { label: "Tools", value: project.tags.join(", ") },
+        project.startDate && { label: "Timeline", value: formatDates(project) },
+        project.tags?.length > 0 && { label: "Tools", value: project.tags.join(", ") },
         project.team && { label: "Team", value: project.team },
     ].filter(Boolean)
 }
@@ -85,8 +85,8 @@ function projectFacts(project) {
 // A case study reads like an article: one centred reading column for the title, links,
 // facts and story, with the gallery allowed to run a little wider.
 function CaseStudyPage({ design }) {
-    const { facts = [], sections = [], links = [] } =
-        design.caseStudy ?? { facts: projectFacts(design), links: design.links }
+    // A project's written case study can add sections without restating its facts and links.
+    const { sections = [], facts = projectFacts(design), links = design.links ?? [] } = design.caseStudy ?? {}
     const summary = [].concat(design.longDescription).join(" ")
 
     return (
@@ -119,27 +119,29 @@ function CaseStudyPage({ design }) {
                     </dl>
                 )}
 
-                <div className="case-study-story">
-                    {sections.map((section) => (
-                        <section key={section.title}>
-                            <h2>{section.title}</h2>
-                            {section.paragraphs.map((paragraph, index) => (
-                                <p key={index}>{paragraph}</p>
-                            ))}
-                            {/* Optional link to another page on the site, e.g. a related case study. */}
-                            {section.link && (
-                                <p><Link className="case-study-inline-link" to={section.link.to}>{section.link.label}</Link></p>
-                            )}
-                            {section.image && (
-                                <ZoomableImage
-                                    src={section.image}
-                                    alt={section.imageAlt || design.title}
-                                    loading="lazy"
-                                />
-                            )}
-                        </section>
-                    ))}
-                </div>
+                {sections.length > 0 && (
+                    <div className="case-study-story">
+                        {sections.map((section) => (
+                            <section key={section.title}>
+                                <h2>{section.title}</h2>
+                                {section.paragraphs.map((paragraph, index) => (
+                                    <p key={index}>{paragraph}</p>
+                                ))}
+                                {/* Optional link to another page on the site, e.g. a related case study. */}
+                                {section.link && (
+                                    <p><Link className="case-study-inline-link" to={section.link.to}>{section.link.label}</Link></p>
+                                )}
+                                {section.image && (
+                                    <ZoomableImage
+                                        src={section.image}
+                                        alt={section.imageAlt || design.title}
+                                        loading="lazy"
+                                    />
+                                )}
+                            </section>
+                        ))}
+                    </div>
+                )}
 
                 {/* The top links have scrolled away by the end of a story, so offer them again. */}
                 {links.length > 0 && sections.length > 0 && <CaseStudyLinks links={links} className="mt-14" />}

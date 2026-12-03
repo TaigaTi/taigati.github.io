@@ -34,24 +34,53 @@ test.each(projects.map((item) => [item.title, item]))('project "%s" has a case-s
   });
 });
 
-test('a project without role or team leaves them out', () => {
-  const project = projects[0];
-  renderPage(project);
-  expect(fact('Role')).toBeNull();
-  expect(fact('Team')).toBeNull();
-});
-
-test('a project shows its role and team when set', () => {
-  const project = { ...projects[0], role: 'Solo developer', team: 'Solo' };
-  const index = work.indexOf(projects[0]);
+// Renders a page for a copy of an existing project with the given fields changed.
+function renderProjectWith(fields) {
+  const original = projects[0];
+  const index = work.indexOf(original);
+  const project = { ...original, ...fields };
   work[index] = project;
   try {
     renderPage(project);
-    const facts = within(screen.getByRole('article')).getAllByText(/./, { selector: 'dt' }).map((term) => term.textContent);
-    expect(facts).toEqual(['Role', 'Timeline', 'Tools', 'Team']);
-    expect(fact('Role')).toBe('Solo developer');
-    expect(fact('Team')).toBe('Solo');
   } finally {
-    work[index] = projects[0];
+    work[index] = original;
   }
+}
+
+function factLabels() {
+  return within(screen.getByRole('article')).queryAllByText(/./, { selector: 'dt' }).map((term) => term.textContent);
+}
+
+test('a project without role or team shows only its timeline and tools', () => {
+  renderProjectWith({ role: undefined, team: undefined, startDate: '2024-03', endDate: '2024-07', tags: ['React', 'Node.js'] });
+  expect(factLabels()).toEqual(['Timeline', 'Tools']);
+  expect(fact('Timeline')).toBe('March to July 2024');
+  expect(fact('Tools')).toBe('React, Node.js');
+});
+
+test('a project shows its role and team when set', () => {
+  renderProjectWith({ role: 'Solo developer', team: 'Solo' });
+  expect(factLabels()).toEqual(['Role', 'Timeline', 'Tools', 'Team']);
+  expect(fact('Role')).toBe('Solo developer');
+  expect(fact('Team')).toBe('Solo');
+});
+
+test('a project without dates or tags leaves those facts out', () => {
+  renderProjectWith({ startDate: undefined, endDate: undefined, tags: [] });
+  expect(factLabels()).toEqual([]);
+});
+
+test('a project whose case study only adds sections keeps its facts and links', () => {
+  const link = projects[0].links[0];
+  renderProjectWith({ caseStudy: { sections: [{ title: 'The problem', paragraphs: ['Why it was built.'] }] } });
+  expect(screen.getByRole('heading', { level: 2, name: 'The problem' })).toBeInTheDocument();
+  expect(factLabels()).toContain('Timeline');
+  expect(screen.getAllByRole('link', { name: `${link.label} (opens in a new tab)` })).toHaveLength(2);
+});
+
+test('case studies with a story repeat their links at the end', () => {
+  const caseStudy = work.find((item) => item.caseStudy?.sections?.length && item.caseStudy.links?.length);
+  renderPage(caseStudy);
+  const link = caseStudy.caseStudy.links[0];
+  expect(screen.getAllByRole('link', { name: `${link.label} (opens in a new tab)` })).toHaveLength(2);
 });
