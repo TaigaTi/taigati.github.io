@@ -1,11 +1,11 @@
 const designs = [
     {
         id: 9,
-        title: "GovBB Design System",
+        title: "GOV.BB Design System",
         categories: ["Engineering", "Design"],
         shortDescription: "Documentation site and AI accessibility tools for the Government of Barbados design system",
         longDescription: ["The documentation site and AI accessibility tools for the design system behind Government of Barbados digital services."],
-        cardImage: "assets/designs/govbb-design-system/govbb-design-system.webp",
+        cardImage: "assets/designs/govbb-design-system/govbb-design-system-cover.webp",
         images: [
             "assets/designs/govbb-design-system/govbb-design-system.webp",
             "assets/designs/govbb-design-system/govbb-design-system-date-input.webp",
@@ -26,7 +26,7 @@ const designs = [
                 {
                     title: "The problem",
                     paragraphs: [
-                        "The GovBB Design System already had a documentation site, built in Storybook by the team. But the design system was growing and changing quickly, and the docs needed room to grow with it.",
+                        "The GOV.BB Design System already had a documentation site, built in Storybook by the team. But the design system was growing and changing quickly, and the docs needed room to grow with it.",
                         "Teams across government needed one place where a designer or developer could see each component working, copy the code and understand when to use it.",
                     ],
                 },
@@ -88,7 +88,7 @@ const designs = [
                 {
                     title: "The problem",
                     paragraphs: [
-                        "Testing a government form by hand took 3 to 5 minutes per page. Once the Gov.bb forms renderer was built, I needed to check forms again after every change, and filling them in by hand didn't scale.",
+                        "Testing a government form by hand took 3 to 5 minutes per page. Once the GOV.BB forms renderer was built, I needed to check forms again after every change, and filling them in by hand didn't scale.",
                     ],
                 },
                 {
@@ -129,11 +129,11 @@ const designs = [
     },
     {
         id: 10,
-        title: "Gov.bb Forms Design Adapter",
+        title: "GOV.BB Forms Design Adapter",
         categories: ["Engineering", "Design"],
         shortDescription: "A design adapter that let government forms render in any design system",
         longDescription: ["A design adapter that let the Government of Barbados forms platform render in any agency's design system."],
-        cardImage: "assets/designs/govbb-forms/govbb-forms-food-business-licence.webp",
+        cardImage: "assets/designs/govbb-forms/govbb-design-adapter-cover.webp",
         images: [
             "assets/designs/govbb-forms/govbb-forms-food-business-licence.webp",
             "assets/designs/govbb-forms/govbb-forms-environmental-health.webp",
@@ -151,14 +151,14 @@ const designs = [
                 {
                     title: "The problem",
                     paragraphs: [
-                        "Gov.bb turns form definitions into online public service forms. Every form was tied to one visual design. The plan was to package the platform as a digital public good that other governments and agencies could reuse, but an agency with its own design system would have had to rebuild every form to match it.",
+                        "GOV.BB turns form definitions into online public service forms. Every form was tied to one visual design. The plan was to package the platform as a digital public good that other governments and agencies could reuse, but an agency with its own design system would have had to rebuild every form to match it.",
                     ],
                 },
                 {
                     title: "The design adapter",
                     paragraphs: [
                         "My team wanted to fix that and I was responsible for separating what a form does from how it looks. I changed the renderer so that it outputs clean HTML with a stable hook on every part of a form. Each design system is then a single CSS module that styles those hooks, and an environment setting picks which one to use.",
-                        "I set it up with three: one for the GovBB design system using tokens from our design library, a basic starter system, and a template with commented placeholders. I also documented the exact HTML each field type produces, so that a designer could style a form without reading the renderer code.",
+                        "I set it up with three: one for the GOV.BB Design System using tokens from our design library, a basic starter system, and a template with commented placeholders. I also documented the exact HTML each field type produces, so that a designer could style a form without reading the renderer code.",
                     ],
                 },
                 {
