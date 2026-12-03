@@ -19,7 +19,7 @@ const designs = [
             facts: [
                 { label: "Role", value: "Frontend developer" },
                 { label: "Timeline", value: "June 2026 to now" },
-                { label: "Tools", value: "Astro, CSS, React, Storybook, Playwright, axe-core" },
+                { label: "Tools", value: "Astro, CSS, React, Playwright, axe-core" },
                 { label: "Team", value: "GovTech Barbados design system team" },
             ],
             sections: [
@@ -33,8 +33,8 @@ const designs = [
                 {
                     title: "Rebuilding the documentation site",
                     paragraphs: [
-                        "We rebuilt the documentation as a bespoke Astro site, and I set up the new site. Storybook stayed on as a companion for anyone who wants to try the React components, and we recorded the decision in the repo so the team could see why.",
-                        "Every component page has a live preview with HTML and React code tabs, links to the source and a Markdown version for AI tools. I also added site-wide search with Pagefind, so people can jump straight to what they need.",
+                        "I set up a new documentation site in Astro. We wanted it to work like the GOV.UK Design System site, with separate sections, live previews next to the code and longer guidance on when to use each component, and Storybook couldn't give us that structure. I recorded the decision in the repo so the team could see why.",
+                        "I built the first version of the live preview with code tabs below it, and added site-wide search with Pagefind, so people can jump straight to what they need.",
                     ],
                     image: "assets/designs/govbb-design-system/govbb-design-system-date-input.webp",
                     imageAlt: "The date input page, with a live preview of the day, month and year fields, Preview and Code tabs, and usage guidance below",
@@ -44,7 +44,6 @@ const designs = [
                     paragraphs: [
                         "Our target is WCAG 2.2 AA. I wrote the accessibility page that states it, then built two AI skills that hold AI-assisted work to the same standard: one reviews pages against WCAG 2.2 AA, and one checks that new interfaces use the design system properly.",
                         "The accessibility review runs real browser checks with Playwright and axe-core, and keeps verified findings separate from judgement calls that need a person. My first version summarised each criterion by hand, and some summaries drifted from the standard. I changed it to build its checklist from the WCAG specification itself, so it stays correct when the standard changes.",
-                        "To trust the skills, I built a small evaluation harness that grades their output. It caught one of its own bugs early: the grader was passing checks it had never run.",
                     ],
                     image: "assets/designs/govbb-design-system/govbb-design-system-accessibility-review.webp",
                     imageAlt: "The accessibility review skill page, showing its status, what it needs to run and when to use it",
@@ -52,7 +51,7 @@ const designs = [
                 {
                     title: "Outcome",
                     paragraphs: [
-                        "The design system is live at design-system.service.alpha.gov.bb and documents 34 components, along with patterns and templates. Teams install the AI skills with one command and use them on their own services.",
+                        "The design system is live at design-system.service.alpha.gov.bb, and teams can add the two AI skills I built to their own services.",
                         "I still work on the components themselves, most recently a filter component and fixes for mobile, like opening the numeric keypad on number fields and keeping controls usable at 320 pixels wide.",
                     ],
                 },
@@ -80,7 +79,7 @@ const designs = [
         caseStudy: {
             facts: [
                 { label: "Role", value: "Developer" },
-                { label: "Timeline", value: "May to September 2026" },
+                { label: "Timeline", value: "May to June 2026" },
                 { label: "Tools", value: "TypeScript, Vite, Vitest, Faker" },
                 { label: "Team", value: "Solo project, used by the GovTech forms team" },
             ],
@@ -88,7 +87,7 @@ const designs = [
                 {
                     title: "The problem",
                     paragraphs: [
-                        "Testing a government form by hand took 3 to 5 minutes per page. While I was building the design adapter for the Gov.bb forms platform, I needed to check every form after each change, and filling them in by hand didn't scale.",
+                        "Testing a government form by hand took 3 to 5 minutes per page. Once the Gov.bb forms renderer was built, I needed to check forms again after every change, and filling them in by hand didn't scale.",
                     ],
                 },
                 {
@@ -116,7 +115,7 @@ const designs = [
                 {
                     title: "Outcome",
                     paragraphs: [
-                        "Form Filler outlived the project it was built for. The team still uses it for testing and stakeholder demos, and it has made both much faster.",
+                        "The team still uses it for testing and stakeholder demos, and it has made both much faster.",
                     ],
                 },
             ],
@@ -141,7 +140,7 @@ const designs = [
         caseStudy: {
             facts: [
                 { label: "Role", value: "Frontend developer" },
-                { label: "Timeline", value: "April to May 2026" },
+                { label: "Timeline", value: "April 2026" },
                 { label: "Tools", value: "TypeScript, React, CSS Modules" },
                 { label: "Team", value: "GovTech forms team" },
             ],
@@ -160,17 +159,9 @@ const designs = [
                     ],
                 },
                 {
-                    title: "Testing it",
-                    paragraphs: [
-                        "Every change to the renderer meant checking every form again, and testing by hand took 3 to 5 minutes per page. So I built Form Filler, a Chrome extension that fills a form in 10 to 30 seconds per page.",
-                    ],
-                    link: { label: "Read the Form Filler case study", to: "/work/11" },
-                },
-                {
                     title: "Outcome",
                     paragraphs: [
                         "The adapter worked, but it was shelved when the team stopped prioritising the digital public good direction. It could still be useful if that work is picked back up.",
-                        "I also raised test coverage of the forms and backend services to about 95%, with minimum thresholds in CI so that coverage can't quietly slip.",
                     ],
                 },
             ],
