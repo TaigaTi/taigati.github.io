@@ -1,0 +1,52 @@
+# Deletes a PR's Netlify deploy previews once the PR is merged or closed,
+# so old drafts stop being reachable at deploy-preview-N--<site>.netlify.app.
+#
+# Needs, in repo Settings → Secrets and variables → Actions:
+#   secret   NETLIFY_AUTH_TOKEN  (Netlify → User settings → Applications → Personal access tokens)
+#   variable NETLIFY_SITE_ID     (Netlify → Site configuration → Site details → Site ID)
+
+name: Clean up Netlify previews
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete this PR's deploy previews
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NETLIFY_AUTH_TOKEN}" ] || [ -z "${NETLIFY_SITE_ID}" ]; then
+            echo "::warning::NETLIFY_AUTH_TOKEN or NETLIFY_SITE_ID is not set; skipping cleanup."
+            exit 0
+          fi
+
+          api="https://api.netlify.com/api/v1"
+          auth="Authorization: Bearer ${NETLIFY_AUTH_TOKEN}"
+
+          # Collect every deploy-preview deploy built for this PR, across all pages.
+          ids=""
+          page=1
+          while :; do
+            batch=$(curl -fsS -H "$auth" "$api/sites/$NETLIFY_SITE_ID/deploys?page=$page&per_page=100")
+            [ "$(jq length <<<"$batch")" -eq 0 ] && break
+            ids="$ids $(jq -r --argjson pr "$PR_NUMBER" \
+              '.[] | select(.context == "deploy-preview" and .review_id == $pr) | .id' <<<"$batch")"
+            page=$((page + 1))
+          done
+
+          count=0
+          for id in $ids; do
+            curl -fsS -X DELETE -H "$auth" "$api/deploys/$id" >/dev/null
+            echo "Deleted deploy $id"
+            count=$((count + 1))
+          done
+          echo "Deleted $count deploy preview(s) for PR #$PR_NUMBER."
