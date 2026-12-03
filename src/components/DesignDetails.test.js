@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import DesignDetails from './DesignDetails';
 import work from '../data/work';
 
-// Swiper ships ESM-only, which CRA's Jest can't load. Projects have a single image, which skips the carousel.
+// Swiper ships ESM-only, which CRA's Jest can't load, so carousels render only their controls here.
 jest.mock('swiper/react', () => ({ Swiper: () => null, SwiperSlide: () => null }), { virtual: true });
 jest.mock('swiper/modules', () => ({}), { virtual: true });
 jest.mock('swiper/css', () => ({}), { virtual: true });
@@ -12,6 +12,7 @@ jest.mock('swiper/css', () => ({}), { virtual: true });
 window.matchMedia = () => ({ matches: false });
 
 const projects = work.filter((item) => item.type === 'project');
+const designs = work.filter((item) => item.type === 'design');
 
 function renderPage(item) {
   window.history.pushState({}, '', `/#/work/${item.id}`);
@@ -30,6 +31,17 @@ test.each(projects.map((item) => [item.title, item]))('project "%s" has a case-s
   expect(fact('Timeline')).toBeTruthy();
   expect(fact('Tools')).toBe(item.tags.join(', '));
   item.links.forEach((link) => {
+    expect(screen.getByRole('link', { name: `${link.label} (opens in a new tab)` })).toHaveAttribute('href', link.url);
+  });
+});
+
+test.each(designs.map((item) => [item.title, item]))('design "%s" has a case-study page', (_title, item) => {
+  renderPage(item);
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(item.title);
+  expect(screen.getByRole('article')).toBeInTheDocument();
+  expect(fact('Timeline')).toBeTruthy();
+  expect(fact('Tools')).toBe(item.tags.join(', '));
+  (item.links ?? []).forEach((link) => {
     expect(screen.getByRole('link', { name: `${link.label} (opens in a new tab)` })).toHaveAttribute('href', link.url);
   });
 });

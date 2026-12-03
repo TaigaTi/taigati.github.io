@@ -1,8 +1,8 @@
 // Everything on the Work page, in the order it appears there: case studies, then projects, then designs.
 //
-// Every card opens its own page at /work/<id>. Entries with a caseStudy, and all projects, get the article layout;
-// designs without one get the gallery. Pages show images or, without them, the cover image.
-// A project without a caseStudy lists its dates and tags as facts, plus optional role and team ("Solo", "Team of 4").
+// Every card opens its own article-style page at /work/<id>, showing images or, without them, the cover image.
+// Designs get a taller gallery, since the images are the work.
+// An entry without caseStudy facts lists its dates and tags as facts, plus optional role and team ("Solo", "Team of 4").
 // type ("case-study", "design" or "project") drives the Case studies filter on the Work page.
 // categories drive the Engineering and Design filters on the Work page.
 // startDate and endDate ("2026-06" or "2021") order the home page's latest work; leave out endDate while it's ongoing.
@@ -387,6 +387,29 @@ const work = [
         tags: ["React", "HTML", "CSS", "JavaScript"],
     },
     {
+        id: 4,
+        title: "Recall Rumble",
+        type: "project",
+        startDate: "2024-01",
+        endDate: "2024-02",
+        categories: ["Design", "Engineering"],
+        links: [
+            { label: "Play the game", url: "https://taigati.github.io/Recall-Rumble/" },
+            { label: "View code on GitHub", url: "https://github.com/TaigaTi/Recall-Rumble" },
+        ],
+        shortDescription: "Engaging memory matching game designed to test your recall abilities!",
+        longDescription: [
+            "Recall Rumble is an engaging memory matching game designed to test your recall abilities! Challenge yourself and see how well you can match your cards."],
+        image: "assets/designs/recall-rumble/recall-rumble.webp",
+        images: [
+            "assets/designs/recall-rumble/recall-rumble.webp",
+            "assets/designs/recall-rumble/recall-rumble-web.webp",
+            "assets/designs/recall-rumble/recall-rumble-mobile.webp",
+            "assets/designs/recall-rumble/recall-rumble-qr.webp",
+        ],
+        tags: ["Canva", "Procreate", "HTML", "CSS"],
+    },
+    {
         id: 22,
         title: "District 6 AR Demo",
         type: "project",
@@ -473,29 +496,6 @@ const work = [
             "assets/designs/fst-handbooks/fst-handbooks-undergraduate.webp",
         ],
         tags: ["Canva", "Graphic Design", "Handbooks"],
-    },
-    {
-        id: 4,
-        title: "Recall Rumble",
-        type: "design",
-        startDate: "2024-01",
-        endDate: "2024-02",
-        categories: ["Design", "Engineering"],
-        links: [
-            { label: "Play the game", url: "https://taigati.github.io/Recall-Rumble/" },
-            { label: "View code on GitHub", url: "https://github.com/TaigaTi/Recall-Rumble" },
-        ],
-        shortDescription: "Engaging memory matching game designed to test your recall abilities!",
-        longDescription: [
-            "Recall Rumble is an engaging memory matching game designed to test your recall abilities! Challenge yourself and see how well you can match your cards."],
-        image: "assets/designs/recall-rumble/recall-rumble.webp",
-        images: [
-            "assets/designs/recall-rumble/recall-rumble.webp",
-            "assets/designs/recall-rumble/recall-rumble-web.webp",
-            "assets/designs/recall-rumble/recall-rumble-mobile.webp",
-            "assets/designs/recall-rumble/recall-rumble-qr.webp",
-        ],
-        tags: ["Canva", "Procreate", "HTML", "CSS"],
     },
     {
         id: 5,
