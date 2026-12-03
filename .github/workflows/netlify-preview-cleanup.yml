@@ -33,6 +33,7 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail
+          shopt -s inherit_errexit
           if [ -z "${NETLIFY_AUTH_TOKEN}" ] || [ -z "${NETLIFY_SITE_ID}" ]; then
             echo "::warning::NETLIFY_AUTH_TOKEN or NETLIFY_SITE_ID is not set; skipping cleanup."
             exit 0
@@ -69,7 +70,7 @@ jobs:
           # so wait (up to ~5 minutes) for this PR's builds to finish first.
           for attempt in $(seq 1 15); do
             previews=$(list_previews)
-            if ! awk 'NF && $2 !~ /^(ready|error|rejected|deleted)$/ { found = 1 } END { exit !found }' <<<"$previews"; then
+            if ! awk '$2 ~ /^(enqueued|building|uploading|uploaded|preparing|prepared|processing)$/ { found = 1 } END { exit !found }' <<<"$previews"; then
               break
             fi
             if [ "$attempt" -eq 15 ]; then
@@ -87,11 +88,13 @@ jobs:
           count=0
           failed=0
           for id in $ids; do
-            code=$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' -X DELETE -H "$auth" "$api/deploys/$id" || echo 000)
+            code=$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' -X DELETE -H "$auth" "$api/deploys/$id" || true)
             case "$code" in
-              2??|404)
+              2??)
                 echo "Deleted deploy $id"
                 count=$((count + 1)) ;;
+              404)
+                echo "Deploy $id was already gone" ;;
               *)
                 echo "::warning::Could not delete deploy $id (HTTP $code)"
                 failed=1 ;;
