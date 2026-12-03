@@ -9,6 +9,8 @@ import { latestWork } from '../data/work';
 import awards from '../data/awards';
 import { newestFirst } from '../utils/awardDates';
 import experience from '../data/experience';
+import education from '../data/education';
+import about from '../data/about';
 import { Link } from 'react-router-dom';
 
 function Home() {
@@ -68,44 +70,31 @@ function Home() {
                             data-aos="zoom-out"
                             data-aos-duration="800"
                             data-aos-easing="ease-in-out">
-                            <div className='about-card px-6 flex items-center gap-4 min-h-[25%]'>
-                                <p className='text-5xl'>📚</p>
-                                <div className='text-start'>
-                                    <p className='pb-1'>BSc. Computer Science with Management</p>
-                                    <p className='pb-1'>First Class Honours</p>
-                                    <p className='opacity-80'>GPA: 3.89</p>
-                                </div>
-                            </div>
+                            {about.map((card) => {
+                                const content = (
+                                    <>
+                                        <p className='text-5xl' aria-hidden="true">{card.emoji}</p>
+                                        <div className='text-start w-full'>
+                                            <p className='pb-1'>
+                                                {card.title}
+                                                {card.url && <i className="fa-solid fa-arrow-up-right-from-square about-card-link-icon ml-2" aria-hidden="true"></i>}
+                                            </p>
+                                            {card.subtitle && <p className='pb-1'>{card.subtitle}</p>}
+                                            <p className='opacity-80'>{card.caption}</p>
+                                        </div>
+                                    </>
+                                )
 
-                            <a target="_blank" rel="noopener noreferrer" href="https://www.tessera-studios.com" className='about-card about-card-link px-6 flex items-center gap-4'>
-                                <p className='text-5xl' aria-hidden="true">💻</p>
-                                <div className='text-start w-full'>
-                                    <p className='pb-1'>
-                                        Founder of Tessera Studios
-                                        <i className="fa-solid fa-arrow-up-right-from-square about-card-link-icon ml-2" aria-hidden="true"></i>
-                                    </p>
-                                    <p className='opacity-80'>Software Development Company</p>
-                                </div>
-                            </a>
-
-                            <a target="_blank" rel="noopener noreferrer" href="https://querenciastudios.company.site" className='about-card about-card-link px-6 flex items-center gap-4'>
-                                <p className='text-5xl' aria-hidden="true">🎨</p>
-                                <div className='text-start w-full'>
-                                    <p className='pb-1'>
-                                        Founder of Querencia Studios
-                                        <i className="fa-solid fa-arrow-up-right-from-square about-card-link-icon ml-2" aria-hidden="true"></i>
-                                    </p>
-                                    <p className='opacity-80'>Art & Design Company</p>
-                                </div>
-                            </a>
-
-                            <div className='about-card px-6 flex items-center gap-4'>
-                                <p className='text-5xl'>🏆</p>
-                                <div className='text-start'>
-                                    <p className='pb-1'>Award-Winning Artist</p>
-                                    <p className='opacity-80'>{new Date().getFullYear() - 2016} years of experience</p>
-                                </div>
-                            </div>
+                                return card.url ? (
+                                    <a key={card.title} target="_blank" rel="noopener noreferrer" href={card.url} className='about-card about-card-link px-6 flex items-center gap-4'>
+                                        {content}
+                                    </a>
+                                ) : (
+                                    <div key={card.title} className='about-card px-6 flex items-center gap-4'>
+                                        {content}
+                                    </div>
+                                )
+                            })}
                         </div>
                     </div>
                     </div>
@@ -117,22 +106,18 @@ function Home() {
                     <h1 className="text-2xl">Education</h1>
 
                     <div className="experience-container flex flex-col gap-4 mt-4 p-2 pb-10">
-                        <ExperienceCard
-                            title="BSc. Computer Science with Management"
-                            company="University of the West Indies, Cave Hill"
-                            startDate="Sep 2021"
-                            endDate="May 2025"
-                            location="GPA: 3.89"
-                            logo="assets/logos/uwi.png"
-                            highlights={[
-                                "Graduated with First Class Honours (GPA 3.89)",
-                                "Vice President (Jan–May 2025) and Secretary (Sep 2023–Jan 2025) of the Computer Science Society, Faculty of Science and Technology",
-                                "Received the Faculty of Science and Technology Student Award in 2022 and 2023",
-                                "Project Manager for NarcoTech Physio Reminder, recognised as the top-performing project in COMP2225 Software Engineering (2023/24)",
-                                "Designed the covers of the Faculty of Science and Technology Undergraduate and Postgraduate Handbooks and Registration Guide",
-                                "Relevant coursework: Software Engineering, UI Design, Fundamentals of AI, Algorithms, Data Structures, Object-Oriented Programming, Computer Graphics and DBMS",
-                            ]}
-                        />
+                        {education.map((entry) => (
+                            <ExperienceCard
+                                key={`${entry.company}-${entry.title}`}
+                                title={entry.title}
+                                company={entry.company}
+                                startDate={entry.startDate}
+                                endDate={entry.endDate}
+                                location={entry.location}
+                                logo={entry.logo}
+                                highlights={entry.highlights}
+                            />
+                        ))}
                     </div>
 
                     <h1 className="text-2xl">Experience</h1>
