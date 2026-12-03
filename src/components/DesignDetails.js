@@ -1,11 +1,10 @@
+import { useState } from "react"
 import { Link } from "react-router-dom"
 import designs from "../data/designs"
 import "../styles/DesignDetails.css"
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay, EffectCoverflow } from "swiper/modules";
+import { A11y, EffectCoverflow, Keyboard } from "swiper/modules";
 import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 
 const prefersReducedMotion = () =>
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -30,7 +29,12 @@ function DesignDetails() {
 
                 {design.links?.length > 0 && <CaseStudyLinks links={design.links} className="mb-8" />}
 
-                <Gallery images={design.images} title={design.title} className="w-[90vw] h-[50vh] md:h-[70vh]" />
+                <Gallery
+                    images={design.images}
+                    title={design.title}
+                    className="w-[90vw]"
+                    swiperClassName="h-[50vh] md:h-[70vh]"
+                />
             </div>
         </div>
     )
@@ -53,7 +57,8 @@ function CaseStudyPage({ design }) {
                 <Gallery
                     images={design.images}
                     title={design.title}
-                    className="w-full h-[min(45vh,340px)] md:h-[min(56vh,500px)]"
+                    className="w-full"
+                    swiperClassName="h-[min(45vh,340px)] md:h-[min(56vh,500px)]"
                 />
             </div>
 
@@ -121,7 +126,11 @@ function CaseStudyLinks({ links, className = "" }) {
     )
 }
 
-function Gallery({ images, title, className = "" }) {
+function Gallery({ images, title, className = "", swiperClassName = "" }) {
+    const reduceMotion = prefersReducedMotion()
+    const [swiper, setSwiper] = useState(null)
+    const [activeIndex, setActiveIndex] = useState(0)
+
     // One image needs no carousel: show it at its natural shape, capped in height.
     if (images.length === 1) {
         return (
@@ -134,47 +143,87 @@ function Gallery({ images, title, className = "" }) {
         )
     }
 
-    const reduceMotion = prefersReducedMotion()
-
     return (
-        <Swiper
-            modules={[Autoplay, EffectCoverflow, Navigation, Pagination]}
-            autoplay={reduceMotion ? false : { delay: 2500, disableOnInteraction: false }}
-            speed={reduceMotion ? 0 : 1200}
-            effect="coverflow"
-            grabCursor={true}
-            centeredSlides={true}
-            slidesPerView="auto"
-            loop={true}
-            coverflowEffect={{
-                depth: 100,
-                modifier: 0.5,
-                rotate: 0,
-                scale: 0.7,
-                slideShadows: false,
-            }}
-            pagination={{
-                clickable: true,
-                bulletActiveClass: "swiper-pagination-bullet-active scale-125",
-                bulletClass: "swiper-pagination-bullet",
-            }}
-            className={`bg-[#ffffff1b] md:bg-[#7052db00] rounded-xl ${className}`}
+        <div
+            className={`design-gallery ${className}`}
+            role="region"
+            aria-roledescription="carousel"
+            aria-label={`${title} images`}
         >
-            {images.map((image, index) => (
-                <SwiperSlide
-                    key={index}
-                    className="relative w-full h-full transition-all duration-500"
+            <Swiper
+                modules={[A11y, EffectCoverflow, Keyboard]}
+                speed={reduceMotion ? 0 : 700}
+                effect="coverflow"
+                grabCursor={true}
+                centeredSlides={true}
+                slidesPerView="auto"
+                slideToClickedSlide={true}
+                loop={true}
+                keyboard={{ enabled: true, onlyInViewport: true }}
+                a11y={{ slideLabelMessage: "Image {{index}} of {{slidesLength}}" }}
+                coverflowEffect={{
+                    depth: 100,
+                    modifier: 0.5,
+                    rotate: 0,
+                    scale: 0.7,
+                    slideShadows: false,
+                }}
+                onSwiper={setSwiper}
+                onSlideChange={(s) => setActiveIndex(s.realIndex)}
+                className={`bg-[#ffffff1b] md:bg-[#7052db00] rounded-xl ${swiperClassName}`}
+            >
+                {images.map((image, index) => (
+                    <SwiperSlide
+                        key={index}
+                        className="relative w-full h-full transition-all duration-500"
+                    >
+                        <img
+                            src={image}
+                            loading={index === 0 ? "eager" : "lazy"}
+                            decoding="async"
+                            alt={`${title} (${index + 1} of ${images.length})`}
+                            className="m-5 max-w-full h-full object-contain"
+                        />
+                    </SwiperSlide>
+                ))}
+            </Swiper>
+
+            <div className="gallery-controls">
+                <button
+                    type="button"
+                    className="gallery-button"
+                    onClick={() => swiper?.slidePrev()}
+                    aria-label="Previous image"
                 >
-                    <img
-                        src={image}
-                        loading={index === 0 ? "eager" : "lazy"}
-                        decoding="async"
-                        alt={title}
-                        className="m-5 max-w-full h-full object-contain"
-                    />
-                </SwiperSlide>
-            ))}
-        </Swiper>
+                    <i className="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                </button>
+
+                <div className="gallery-dots">
+                    {images.map((_, index) => (
+                        <button
+                            key={index}
+                            type="button"
+                            className="gallery-dot"
+                            onClick={() => swiper?.slideToLoop(index)}
+                            aria-label={`Show image ${index + 1} of ${images.length}`}
+                            aria-current={index === activeIndex ? "true" : undefined}
+                        >
+                            <span aria-hidden="true"></span>
+                        </button>
+                    ))}
+                </div>
+
+                <button
+                    type="button"
+                    className="gallery-button"
+                    onClick={() => swiper?.slideNext()}
+                    aria-label="Next image"
+                >
+                    <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+
+            </div>
+        </div>
     )
 }
 

@@ -1,9 +1,79 @@
-.swiper-pagination-bullet {
-    background-color: #ffffff86 !important;
+/* Carousel controls: one row under the images with arrows and dots. */
+.gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
 }
 
-.swiper-pagination-bullet-active {
-    background-color: #7052db !important;
+.gallery-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(185, 168, 255, 0.45);
+    color: #e4dfff;
+    font-size: 0.95rem;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.gallery-button:hover {
+    background-color: rgba(112, 82, 219, 0.35);
+    border-color: #b9a8ff;
+}
+
+.gallery-dots {
+    display: flex;
+    align-items: center;
+    padding: 0 0.25rem;
+}
+
+/* A 24px hit area around each small dot keeps them easy to tap. */
+.gallery-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+}
+
+.gallery-dot span {
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.5);
+    transition: width 200ms ease, background-color 200ms ease;
+}
+
+.gallery-dot:hover span {
+    background-color: rgba(255, 255, 255, 0.85);
+}
+
+.gallery-dot[aria-current="true"] span {
+    width: 1.25rem;
+    background-color: #b9a8ff;
+}
+
+.gallery-dot[aria-current="true"] {
+    width: 2rem;
+}
+
+.gallery-button:focus-visible,
+.gallery-dot:focus-visible {
+    outline: 2px solid #b9a8ff;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-button,
+    .gallery-dot span {
+        transition: none;
+    }
 }
 
 .swiper-slide {
