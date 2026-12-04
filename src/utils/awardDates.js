@@ -1,9 +1,11 @@
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
 
 // "Nov 2018", "June 2025", "November 2019" -> sortable number; undated -> null
+// A bare year ("2021") counts as December, like year-only dates in latestWork.
 export function dateValue(issued) {
     if (!issued) return null
-    const [month, year] = issued.trim().split(/\s+/)
+    const words = issued.trim().split(/\s+/)
+    const [month, year] = words.length === 1 && /^\d{4}$/.test(words[0]) ? ['dec', words[0]] : words
     const m = MONTHS.indexOf((month || '').slice(0, 3).toLowerCase())
     const y = parseInt(year, 10)
     if (Number.isNaN(y)) return null
