@@ -141,14 +141,6 @@
     margin-top: 3rem;
 }
 
-.case-study-summary {
-    margin-top: 2rem;
-    font-size: 1.0625rem;
-    line-height: 1.75;
-    color: var(--cs-mist);
-    opacity: 0.88;
-}
-
 .case-study-facts dt {
     font-size: 0.85rem;
     color: var(--cs-lilac);
@@ -212,6 +204,11 @@
     margin-bottom: 1rem;
 }
 
+.case-study-summary {
+    margin-top: 2rem;
+}
+
+.case-study-summary,
 .case-study-story p {
     font-size: 1.0625rem;
     line-height: 1.75;

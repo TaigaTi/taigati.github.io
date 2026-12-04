@@ -65,7 +65,8 @@ function CaseStudyPage({ design }) {
     // A written case study can add sections without restating the entry's facts and links.
     const { sections = [], facts = defaultFacts(design), links = design.links ?? [] } = design.caseStudy ?? {}
     const summary = [].concat(design.longDescription).join(" ")
-    const showSummary = summary && !sameText(summary, design.shortDescription)
+    // A written story already expands on the opening line, so the summary would only restate it.
+    const showSummary = summary && sections.length === 0 && !sameText(summary, design.shortDescription)
 
     return (
         <article className="case-study w-full max-w-5xl mx-auto px-5 md:px-10 pt-10 md:pt-8 pb-24 text-start">

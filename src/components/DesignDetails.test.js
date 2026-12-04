@@ -85,17 +85,23 @@ test('a project without dates or tags leaves those facts out', () => {
 
 test('a page opens with the short description and gives the long one after the facts', () => {
   renderProjectWith({ team: 'Solo', shortDescription: 'A memory game.', longDescription: ['Built in React.', 'With sound.'] });
-  const header = screen.getByRole('banner');
-  expect(within(header).getByText('A memory game.')).toBeInTheDocument();
+  expect(screen.getByText('A memory game.')).toHaveClass('case-study-lede');
   const summary = screen.getByText('Built in React. With sound.');
-  expect(header).not.toContainElement(summary);
+  expect(summary).toHaveClass('case-study-summary');
   const lastFact = screen.getByText('Team', { selector: 'dt' });
   expect(lastFact.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
 
 test('a long description that only repeats the short one is not shown twice', () => {
   renderProjectWith({ shortDescription: 'Designed & developed the company website', longDescription: ['Designed and developed the company website.'] });
-  expect(screen.getAllByText(/company website/i)).toHaveLength(1);
+  expect(screen.getByText('Designed & developed the company website')).toHaveClass('case-study-lede');
+  expect(screen.queryByText('Designed and developed the company website.')).not.toBeInTheDocument();
+});
+
+test('a page with a written story leaves the long description to the story', () => {
+  renderProjectWith({ longDescription: ['A summary the story repeats.'], caseStudy: { sections: [{ title: 'The problem', paragraphs: ['Why it was built.'] }] } });
+  expect(screen.getByRole('heading', { level: 2, name: 'The problem' })).toBeInTheDocument();
+  expect(screen.queryByText('A summary the story repeats.')).not.toBeInTheDocument();
 });
 
 test('a project whose case study only adds sections keeps its facts and links', () => {
