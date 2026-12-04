@@ -14,7 +14,7 @@ test.each([
   expect(dateValue(issued)).toBe(expected);
 });
 
-test.each([undefined, '', 'Soon'])('dateValue(%p) is undated', (issued) => {
+test.each([undefined, '', 'Soon', '2021-06', '06/2021', '12'])('dateValue(%p) is undated', (issued) => {
   expect(dateValue(issued)).toBeNull();
 });
 

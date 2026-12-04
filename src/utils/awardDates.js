@@ -5,7 +5,7 @@ const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', '
 export function dateValue(issued) {
     if (!issued) return null
     const words = issued.trim().split(/\s+/)
-    const [month, year] = words.length === 1 ? ['dec', words[0]] : words
+    const [month, year] = words.length === 1 && /^\d{4}$/.test(words[0]) ? ['dec', words[0]] : words
     const m = MONTHS.indexOf((month || '').slice(0, 3).toLowerCase())
     const y = parseInt(year, 10)
     if (Number.isNaN(y)) return null
