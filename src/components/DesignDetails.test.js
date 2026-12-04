@@ -79,7 +79,7 @@ test('a project shows its role and team when set', () => {
 });
 
 test('a project without dates or tags leaves those facts out', () => {
-  renderProjectWith({ startDate: undefined, endDate: undefined, tags: [] });
+  renderProjectWith({ role: undefined, team: undefined, startDate: undefined, endDate: undefined, tags: [] });
   expect(factLabels()).toEqual([]);
 });
 
