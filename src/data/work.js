@@ -407,7 +407,7 @@ const work = [
         ],
         shortDescription: "Engaging memory matching game designed to test your recall abilities!",
         longDescription: [
-            "Recall Rumble is an engaging memory matching game designed to test your recall abilities! Challenge yourself and see how well you can match your cards."],
+            "All of the game's animations were drawn by hand in Procreate Dreams. The game itself is built with HTML, CSS and JavaScript, with easy, medium and hard modes of 8, 12 and 16 cards and a layout that adapts to mobile."],
         image: "assets/designs/recall-rumble/recall-rumble.webp",
         images: [
             "assets/designs/recall-rumble/recall-rumble.webp",
@@ -415,7 +415,7 @@ const work = [
             "assets/designs/recall-rumble/recall-rumble-mobile.webp",
             "assets/designs/recall-rumble/recall-rumble-qr.webp",
         ],
-        tags: ["Canva", "Procreate", "HTML", "CSS"],
+        tags: ["Canva", "Procreate", "Procreate Dreams", "HTML", "CSS"],
     },
     {
         id: 22,
