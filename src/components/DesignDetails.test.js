@@ -98,10 +98,11 @@ test('a long description that only repeats the short one is not shown twice', ()
   expect(screen.queryByText('Designed and developed the company website.')).not.toBeInTheDocument();
 });
 
-test('a page with a written story leaves the long description to the story', () => {
-  renderProjectWith({ longDescription: ['A summary the story repeats.'], caseStudy: { sections: [{ title: 'The problem', paragraphs: ['Why it was built.'] }] } });
-  expect(screen.getByRole('heading', { level: 2, name: 'The problem' })).toBeInTheDocument();
-  expect(screen.queryByText('A summary the story repeats.')).not.toBeInTheDocument();
+test('a page with a written story opens with its long description, once', () => {
+  renderProjectWith({ shortDescription: 'Card text.', longDescription: ['The fuller opening line.'], caseStudy: { sections: [{ title: 'The problem', paragraphs: ['Why it was built.'] }] } });
+  expect(screen.getByText('The fuller opening line.')).toHaveClass('case-study-lede');
+  expect(screen.getAllByText('The fuller opening line.')).toHaveLength(1);
+  expect(screen.queryByText('Card text.')).not.toBeInTheDocument();
 });
 
 test('a project whose case study only adds sections keeps its facts and links', () => {
