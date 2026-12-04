@@ -55,7 +55,7 @@ function defaultFacts(item) {
 
 // Many entries' long description is their short one again, which would read as a repeated line.
 const sameText = (a, b) => {
-    const normalise = (text) => text.toLowerCase().replace(/&/g, "and").replace(/[.!\s]+$/, "")
+    const normalise = (text = "") => text.toLowerCase().replace(/&/g, "and").replace(/[.!\s]+$/, "")
     return normalise(a) === normalise(b)
 }
 
