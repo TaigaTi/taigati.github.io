@@ -53,18 +53,27 @@ function defaultFacts(item) {
     ].filter(Boolean)
 }
 
+// Many entries' long description is their short one again, which would read as a repeated line.
+const sameText = (a, b) => {
+    const normalise = (text = "") => text.toLowerCase().replace(/&/g, "and").replace(/[.!\s]+$/, "")
+    return normalise(a) === normalise(b)
+}
+
 // A case study reads like an article: one centred reading column for the title, links,
 // facts and story, with the gallery allowed to run a little wider.
 function CaseStudyPage({ design }) {
     // A written case study can add sections without restating the entry's facts and links.
     const { sections = [], facts = defaultFacts(design), links = design.links ?? [] } = design.caseStudy ?? {}
     const summary = [].concat(design.longDescription).join(" ")
+    // A written story opens with its fuller description; the short one is card text.
+    const hasStory = sections.length > 0
+    const showSummary = summary && !hasStory && !sameText(summary, design.shortDescription)
 
     return (
         <article className="case-study w-full max-w-5xl mx-auto px-5 md:px-10 pt-10 md:pt-8 pb-24 text-start">
             <header className="case-study-column text-center">
                 <h1 className="case-study-title">{design.title}</h1>
-                <p className="case-study-lede">{summary}</p>
+                <p className="case-study-lede">{hasStory ? summary : design.shortDescription}</p>
             </header>
 
             <div className="mt-8 md:mt-5">
@@ -91,6 +100,8 @@ function CaseStudyPage({ design }) {
                         ))}
                     </dl>
                 )}
+
+                {showSummary && <p className="case-study-summary">{summary}</p>}
 
                 {sections.length > 0 && (
                     <div className="case-study-story">

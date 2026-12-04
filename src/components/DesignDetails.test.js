@@ -79,8 +79,30 @@ test('a project shows its role and team when set', () => {
 });
 
 test('a project without dates or tags leaves those facts out', () => {
-  renderProjectWith({ startDate: undefined, endDate: undefined, tags: [] });
+  renderProjectWith({ role: undefined, team: undefined, startDate: undefined, endDate: undefined, tags: [] });
   expect(factLabels()).toEqual([]);
+});
+
+test('a page opens with the short description and gives the long one after the facts', () => {
+  renderProjectWith({ team: 'Solo', shortDescription: 'A memory game.', longDescription: ['Built in React.', 'With sound.'] });
+  expect(screen.getByText('A memory game.')).toHaveClass('case-study-lede');
+  const summary = screen.getByText('Built in React. With sound.');
+  expect(summary).toHaveClass('case-study-summary');
+  const lastFact = screen.getByText('Team', { selector: 'dt' });
+  expect(lastFact.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
+test('a long description that only repeats the short one is not shown twice', () => {
+  renderProjectWith({ shortDescription: 'Designed & developed the company website', longDescription: ['Designed and developed the company website.'] });
+  expect(screen.getByText('Designed & developed the company website')).toHaveClass('case-study-lede');
+  expect(screen.queryByText('Designed and developed the company website.')).not.toBeInTheDocument();
+});
+
+test('a page with a written story opens with its long description, once', () => {
+  renderProjectWith({ shortDescription: 'Card text.', longDescription: ['The fuller opening line.'], caseStudy: { sections: [{ title: 'The problem', paragraphs: ['Why it was built.'] }] } });
+  expect(screen.getByText('The fuller opening line.')).toHaveClass('case-study-lede');
+  expect(screen.getAllByText('The fuller opening line.')).toHaveLength(1);
+  expect(screen.queryByText('Card text.')).not.toBeInTheDocument();
 });
 
 test('a project whose case study only adds sections keeps its facts and links', () => {
