@@ -27,6 +27,11 @@
     align-items: center;
 }
 
+.contact-browser-menu button[aria-selected="true"] {
+    color: #ffffff;
+    font-weight: bold;
+}
+
 #email-button {
     background-color: #ffffff9d;
     background-color: #971af072;
@@ -47,14 +52,6 @@
 
 #youtube-button {
     background-color: #cc01015f;
-}
-
-.inactive {
-    display: none;
-}
-
-.page {
-    display: none;
 }
 
 @media only screen and (max-width: 800px) {

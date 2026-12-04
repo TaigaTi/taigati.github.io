@@ -1,50 +1,37 @@
+import { useRef, useState } from 'react';
 import '../styles/Contact.css'
 import Socials from './Socials';
 
+const contacts = [
+    { id: "email", label: "Email", handle: "tarikabirch@gmail.com", cta: "Send Email", href: "mailto:tarikabirch@gmail.com" },
+    { id: "linkedin", label: "LinkedIn", handle: "tarika-birch", cta: "Let's Connect", href: "https://www.linkedin.com/in/tarika-birch/", external: true },
+    { id: "github", label: "GitHub", handle: "taigati", cta: "View GitHub", href: "https://github.com/taigati", external: true },
+    { id: "medium", label: "Medium", handle: "tarikabirch", cta: "Read Blog", href: "https://medium.com/@tarikabirch", external: true },
+    { id: "youtube", label: "YouTube", handle: "Technically Ti", cta: "Subscribe", href: "https://www.youtube.com/channel/UCuUPNYwnqCY2eSfPmztEsng?sub_confirmation=1", external: true },
+];
+
 function Contact() {
-    const handleClick = (type) => {
-        let pages = document.getElementsByClassName("page");
-        let buttons = document.getElementsByClassName("menu-button")
+    const [selectedId, setSelectedId] = useState(contacts[0].id);
+    const tabRefs = useRef([]);
 
-        for (let i = 0; i < buttons.length; i++) {
-            buttons[i].style.color = "#ffffff9d";
-            buttons[i].style.fontWeight = "normal";
-        }
+    const selectTab = (index) => {
+        setSelectedId(contacts[index].id);
+        tabRefs.current[index].focus();
+    };
 
-        for (let i = 0; i < pages.length; i++) {
-            pages[i].style.display = "none";
-        }
+    const handleKeyDown = (event, index) => {
+        const last = contacts.length - 1;
+        const nextIndex = {
+            ArrowDown: index === last ? 0 : index + 1,
+            ArrowUp: index === 0 ? last : index - 1,
+            Home: 0,
+            End: last,
+        }[event.key];
 
-        switch (type) {
-            case "email":
-                document.getElementById("email-page").style.display = "block";
-                document.getElementById("menu-email").style.color = "#ffffff";
-                document.getElementById("menu-email").style.fontWeight = "bold";
-                break;
-            case "linkedin":
-                document.getElementById("linkedin-page").style.display = "block";
-                document.getElementById("menu-linkedin").style.color = "#ffffff";
-                document.getElementById("menu-linkedin").style.fontWeight = "bold";
-                break;
-            case "github":
-                document.getElementById("github-page").style.display = "block";
-                document.getElementById("menu-github").style.color = "#ffffff";
-                document.getElementById("menu-github").style.fontWeight = "bold";
-                break;
-            case "medium":
-                document.getElementById("medium-page").style.display = "block";
-                document.getElementById("menu-medium").style.color = "#ffffff";
-                document.getElementById("menu-medium").style.fontWeight = "bold";
-                break;
-            case "youtube":
-                document.getElementById("youtube-page").style.display = "block";
-                document.getElementById("menu-youtube").style.color = "#ffffff";
-                document.getElementById("menu-youtube").style.fontWeight = "bold";
-                break;
-            default:
-                break;
-        }
-    }
+        if (nextIndex === undefined) return;
+        event.preventDefault();
+        selectTab(nextIndex);
+    };
 
     return (
         <section className="min-h-[90vh] flex flex-col justify-center items-center">
@@ -60,77 +47,55 @@ function Contact() {
 
                 <div className="flex h-5/6">
                     <div className="contact-browser-menu w-1/3 ">
-                        <div className='flex flex-col h-full'>
-                            <button id="menu-email" className='menu-button h-1/5' onClick={() => handleClick("email")} style={{ color: "#ffffff", fontWeight: "bold" }}>Email</button>
-                            <button id="menu-linkedin" className='menu-button h-1/5' onClick={() => handleClick("linkedin")}>LinkedIn</button>
-                            <button id="menu-github" className='menu-button h-1/5' onClick={() => handleClick("github")}>Github</button>
-                            <button id="menu-medium" className='menu-button h-1/5' onClick={() => handleClick("medium")}>Medium</button>
-                            <button id="menu-youtube" className='menu-button h-1/5 rounded-bl-3xl' onClick={() => handleClick("youtube")}>Youtube</button>
+                        <div className='flex flex-col h-full' role="tablist" aria-label="Contact methods" aria-orientation="vertical">
+                            {contacts.map((contact, index) => {
+                                const selected = contact.id === selectedId;
+                                return (
+                                    <button
+                                        key={contact.id}
+                                        ref={(element) => { tabRefs.current[index] = element; }}
+                                        id={`tab-${contact.id}`}
+                                        className={`menu-button h-1/5${index === contacts.length - 1 ? ' rounded-bl-3xl' : ''}`}
+                                        role="tab"
+                                        aria-selected={selected}
+                                        aria-controls={`panel-${contact.id}`}
+                                        tabIndex={selected ? 0 : -1}
+                                        onClick={() => setSelectedId(contact.id)}
+                                        onKeyDown={(event) => handleKeyDown(event, index)}
+                                    >
+                                        {contact.label}
+                                    </button>
+                                );
+                            })}
                         </div>
                     </div>
 
                     <div className="contact-browser-content flex flex-col w-2/3">
                         <div className='w-full h-full flex flex-col items-center'>
-                            <div id="email-page" className='page' style={{ display: "block" }}>
-                                <div className="animation flex flex-col items-center">
-                                    <img src="assets/contact-animations/email.webp" alt="Email" width={200} height={200} />
+                            {contacts.map((contact) => (
+                                <div
+                                    key={contact.id}
+                                    id={`panel-${contact.id}`}
+                                    role="tabpanel"
+                                    aria-labelledby={`tab-${contact.id}`}
+                                    hidden={contact.id !== selectedId}
+                                >
+                                    <div className={`animation flex flex-col items-center${contact.id === "youtube" ? ' opacity-70' : ''}`}>
+                                        <img src={`assets/contact-animations/${contact.id}.webp`} alt="" width={200} height={200} />
+                                    </div>
+                                    <p>{contact.handle}</p>
+                                    <div className="button flex flex-col items-center">
+                                        <a
+                                            id={`${contact.id}-button`}
+                                            className="rounded-3xl mt-5 mb-10 px-6 py-1 flex gap-2 items-center hover:scale-105 ease-in"
+                                            href={contact.href}
+                                            {...(contact.external && { target: "_blank", rel: "noopener noreferrer" })}
+                                        >
+                                            {contact.cta}
+                                        </a>
+                                    </div>
                                 </div>
-                                <p>tarikabirch@gmail.com</p>
-                                <div className="button flex flex-col items-center">
-                                    <a id="email-button" className="rounded-3xl mt-5 mb-10 px-6 py-1 flex gap-2 items-center hover:scale-105 ease-in" href='mailto:tarikabirch@gmail.com'>
-                                        Send Email
-                                    </a>
-                                </div>
-                            </div>
-
-                            <div id="linkedin-page" className='page'>
-                                <div className="animation flex flex-col items-center">
-                                    <img src="assets/contact-animations/linkedin.webp" alt="LinkedIn" width={200} height={200} />
-                                </div>
-                                <p>tarika-birch</p>
-                                <div className="button flex flex-col items-center">
-                                    <a id="linkedin-button" className="rounded-3xl mt-5 mb-10 px-6 py-1 flex gap-2 items-center hover:scale-105 ease-in" target="_blank" rel="noopener noreferrer" href='https://www.linkedin.com/in/tarika-birch/'>
-                                        Let's Connect
-                                    </a>
-                                </div>
-                            </div>
-
-
-                            <div id="github-page" className='page'>
-                                <div className="animation flex flex-col items-center">
-                                    <img src="assets/contact-animations/github.webp" alt="GitHub" width={200} height={200} />
-                                </div>
-                                <p>taigati</p>
-                                <div className="button flex flex-col items-center">
-                                    <a id="github-button" className="rounded-3xl mt-5 mb-10 px-6 py-1 flex gap-2 items-center hover:scale-105 ease-in" target="_blank" rel="noopener noreferrer" href='https://github.com/taigati'>
-                                        View GitHub
-                                    </a>
-                                </div>
-                            </div>
-
-                            <div id="medium-page" className='page'>
-                                <div className="animation flex flex-col items-center">
-                                    <img src="assets/contact-animations/medium.webp" alt="Medium" width={200} height={200} />
-                                </div>
-                                <p>tarikabirch</p>
-                                <div className="button flex flex-col items-center">
-                                    <a id="medium-button" className="rounded-3xl mt-5 mb-10 px-6 py-1 flex gap-2 items-center hover:scale-105 ease-in" target="_blank" rel="noopener noreferrer" href='https://medium.com/@tarikabirch'>
-                                        Read Blog
-                                    </a>
-                                </div>
-                            </div>
-
-                            <div id="youtube-page" className='page'>
-                                <div className="animation flex flex-col items-center opacity-70">
-                                    <img src="assets/contact-animations/youtube.webp" alt="Youtube" width={200} height={200} />
-                                </div>
-                                <p>Technically Ti</p>
-                                <div className="button flex flex-col items-center">
-                                    <a id="youtube-button" className="rounded-3xl mt-5 mb-10 px-6 py-1 flex gap-2 items-center hover:scale-105 ease-in" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/channel/UCuUPNYwnqCY2eSfPmztEsng?sub_confirmation=1">
-                                        Subscribe
-                                    </a>
-                                </div>
-                            </div>
+                            ))}
                         </div>
                     </div>
                 </div>
