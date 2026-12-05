@@ -147,8 +147,8 @@ function CaseStudyLinks({ links, className = "" }) {
                     rel="noopener noreferrer"
                     className={index === 0 ? "case-study-link-primary" : "case-study-link-secondary"}
                 >
-                    {link.label}
-                    <span className="sr-only"> (opens in a new tab)</span>
+                    {link.label}{' '}
+                    <span className="sr-only">(opens in a new tab)</span>
                 </a>
             ))}
         </div>

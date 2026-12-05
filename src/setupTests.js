@@ -1,12 +1,4 @@
-// jest-dom adds custom jest matchers for asserting on DOM nodes.
-// allows you to do things like:
-// expect(element).toHaveTextContent(/react/i)
-// learn more: https://github.com/testing-library/jest-dom
-import '@testing-library/jest-dom';
-
-// React Router 7 expects TextEncoder/TextDecoder, which CRA's Jest environment lacks.
-import { TextEncoder, TextDecoder } from 'util';
-Object.assign(global, { TextEncoder, TextDecoder });
+import '@testing-library/jest-dom/vitest';
 
 // jsdom doesn't implement scrolling.
-window.scrollTo = jest.fn();
+window.scrollTo = vi.fn();
