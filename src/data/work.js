@@ -8,6 +8,55 @@
 // startDate and endDate ("2026-06" or "2021") order the home page's latest work; leave out endDate while it's ongoing.
 const work = [
     {
+        id: 23,
+        title: "Claude Career Skills",
+        type: "case-study",
+        startDate: "2026-11",
+        endDate: "2026-12",
+        categories: ["Engineering"],
+        shortDescription: "Claude Code skills that support a whole career, from learning to landing the job",
+        longDescription: ["A set of Claude Code skills I built to support my career from personal development to landing a new job, now shared so anyone can set them up for themselves."],
+        image: "assets/designs/claude-career-skills/claude-career-skills-cover.webp",
+        images: [
+            "assets/designs/claude-career-skills/claude-career-skills-cover.webp",
+        ],
+        tags: ["Claude Code", "AI Agents", "Developer Workflow"],
+        caseStudy: {
+            facts: [
+                { label: "Role", value: "Builder" },
+                { label: "Timeline", value: "Nov to Dec 2026" },
+                { label: "Tools", value: "Claude Code, Markdown, Python, Bash" },
+                { label: "Team", value: "Solo project" },
+            ],
+            sections: [
+                {
+                    title: "The problem",
+                    paragraphs: [
+                        "A career has a lot of moving parts besides the job itself. There's learning new skills, building projects, keeping track of wins and putting together applications. Then there's interview prep and weighing up offers. Each of those used to mean starting from scratch, piecing facts together from memory and rewriting the same story for every application.",
+                    ],
+                },
+                {
+                    title: "Process",
+                    paragraphs: [
+                        "I started by building Claude Code skills for my own career, one for each part of it. A work log keeps dated, linked records of what I ship and learn. That log feeds a resume updater, a story bank for application answers, interview prep and a portfolio writer. Other skills look for jobs, plan what to learn next, and draft messages and LinkedIn posts in my own voice, learning from my edits. Anything that sends or submits shows me a draft first.",
+                        "Colleagues wanted to use them too, but my versions were full of my own details. To share them, I took out everything personal and gave each skill a short setup on first use. The job search skill reads your resume and asks what kind of roles you want. The work log skill asks where your log should live, whether that's a Markdown file, a doc or an app. Answers are saved outside the repo, so pulling an update never overwrites them and nobody's details get shared by accident.",
+                    ],
+                    image: "assets/designs/claude-career-skills/claude-career-skills-first-run.webp",
+                    imageAlt: "The job search skill's first run in Claude Code, asking for a resume and explaining the short setup questions that follow",
+                },
+                {
+                    title: "Outcome",
+                    paragraphs: [
+                        "The shared kit has 21 skills covering job search, career records, portfolio and dev work. Automated checks run on every skill, including a scan for personal details. I also tested first runs and repeat runs with a made-up user. In each case the skill set itself up, then carried on with the task without inventing facts. It's open source under the MIT licence for colleagues and anyone else to use.",
+                    ],
+                },
+            ],
+            links: [
+                { label: "View on GitHub", url: "https://github.com/TaigaTi/claude-career-skills" },
+            ],
+        },
+    },
+    {
         id: 9,
         title: "GOV.BB Design System",
         type: "case-study",
