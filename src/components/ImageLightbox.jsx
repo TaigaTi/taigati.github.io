@@ -221,6 +221,8 @@ function ImageLightbox({ images, index, onIndexChange, onClose }) {
                         className="lightbox-button lightbox-close"
                         onClick={onClose}
                         aria-label="Close image"
+                        // Moving focus into the dialog when it opens is intended.
+                        // eslint-disable-next-line jsx-a11y/no-autofocus
                         autoFocus
                     >
                         <i className="fa-solid fa-xmark" aria-hidden="true"></i>

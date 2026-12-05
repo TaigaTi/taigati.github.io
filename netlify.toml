@@ -9,8 +9,6 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # Match GitHub Actions: CRA treats lint warnings as errors when CI is set.
-  CI = "true"
 
 # Keep previews out of search results.
 [[headers]]

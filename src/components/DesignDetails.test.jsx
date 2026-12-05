@@ -4,11 +4,6 @@ import DesignDetails from './DesignDetails';
 import App from '../App';
 import work from '../data/work';
 
-// Swiper ships ESM-only, which CRA's Jest can't load, so carousels render only their controls here.
-jest.mock('swiper/react', () => ({ Swiper: () => null, SwiperSlide: () => null }), { virtual: true });
-jest.mock('swiper/modules', () => ({}), { virtual: true });
-jest.mock('swiper/css', () => ({}), { virtual: true });
-
 // jsdom has no matchMedia, which the gallery reads for reduced motion.
 window.matchMedia = () => ({ matches: false });
 
