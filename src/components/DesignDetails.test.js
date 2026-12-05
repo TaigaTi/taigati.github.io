@@ -129,7 +129,7 @@ test('case studies with a story repeat their links at the end', () => {
   expect(screen.getAllByRole('link', { name: `${link.label} (opens in a new tab)` })).toHaveLength(2);
 });
 
-test.each(['999', 'not-a-number', '9abc'])('an unknown id ("%s") shows the 404 page', (id) => {
+test.each(['999', 'not-a-number', '9abc', '1e1', '0x9', '9.0', '09'])('an unknown id ("%s") shows the 404 page', (id) => {
   renderAt(`/work/${id}`);
   expect(screen.getByRole('heading', { name: '404' })).toBeInTheDocument();
   expect(screen.queryByRole('article')).not.toBeInTheDocument();

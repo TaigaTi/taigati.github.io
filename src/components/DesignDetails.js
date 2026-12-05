@@ -13,7 +13,7 @@ const prefersReducedMotion = () =>
 
 function DesignDetails() {
     const { id } = useParams()
-    const design = work.find((item) => item.id === Number(id))
+    const design = work.find((item) => String(item.id) === id)
 
     if (!design) {
         return <Error />
