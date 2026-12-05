@@ -63,15 +63,13 @@ function NavBar(path) {
             </ul>
 
             <div className="md:hidden">
-                <button onClick={toggleDrawer(true)} aria-label="Open menu">
+                <button onClick={toggleDrawer(true)} aria-label="Open menu" aria-expanded={open} aria-controls="drawer">
                     <i className="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
                 <Drawer open={open} onClose={toggleDrawer(false)}>
                     <Box id="drawer"
                         className="flex flex-col items-center justify-between w-[300px] p-8"
-                        role="presentation"
-                        onClick={toggleDrawer(false)}
-                        onKeyDown={toggleDrawer(false)}>
+                        onClick={toggleDrawer(false)}>
                         <div className="w-full">
                             <div className="pb-6 flex flex-col items-start">
                                 <div className="flex items-center gap-4">
