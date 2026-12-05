@@ -18,7 +18,7 @@ const work = [
         longDescription: ["A set of Claude Code skills I built to support my career from personal development to landing a new job, now shared so anyone can set them up for themselves."],
         image: "assets/designs/claude-career-skills/claude-career-skills-cover.webp",
         images: [
-            "assets/designs/claude-career-skills/claude-career-skills-cover.webp",
+            "assets/designs/claude-career-skills/claude-career-skills-intro.webp",
         ],
         tags: ["Claude Code", "AI Agents", "Developer Workflow"],
         caseStudy: {
