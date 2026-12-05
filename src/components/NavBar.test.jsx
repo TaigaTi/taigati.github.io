@@ -43,3 +43,10 @@ test('Escape closes the menu and returns focus to the menu button', async () => 
   expect(menuButton()).toHaveAttribute('aria-expanded', 'false');
   await waitFor(() => expect(menuButton()).toHaveFocus());
 });
+
+test('the open menu announces "Software Engineer" once', () => {
+  renderNavBar();
+  openMenu();
+  expect(screen.getByRole('heading', { name: 'Software Engineer' })).toBeInTheDocument();
+  expect(screen.queryByRole('img', { name: 'Software Engineer' })).not.toBeInTheDocument();
+});
