@@ -19,7 +19,8 @@ function DesignDetails() {
         return <Error />
     }
 
-    return <CaseStudyPage design={design} />
+    // A new key gives each case study fresh gallery and lightbox state when the id changes in place.
+    return <CaseStudyPage key={design.id} design={design} />
 }
 
 // Work without its own images list shows its cover image.

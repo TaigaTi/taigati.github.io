@@ -1,5 +1,5 @@
-import { render, screen, within } from '@testing-library/react';
-import { MemoryRouter, Routes, Route } from 'react-router-dom';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter, Routes, Route, useNavigate } from 'react-router-dom';
 import DesignDetails from './DesignDetails';
 import App from '../App';
 import work from '../data/work';
@@ -133,6 +133,30 @@ test.each(['999', 'not-a-number', '9abc', '1e1', '0x9', '9.0', '09'])('an unknow
   renderAt(`/work/${id}`);
   expect(screen.getByRole('heading', { name: '404' })).toBeInTheDocument();
   expect(screen.queryByRole('article')).not.toBeInTheDocument();
+});
+
+test('moving to another case study in place closes the open lightbox', () => {
+  // jsdom has no modal dialogs.
+  HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  HTMLDialogElement.prototype.close = function () { this.open = false; };
+  const [first, second] = work.filter((item) => !item.images);
+  function GoToSecond() {
+    const navigate = useNavigate();
+    return <button type="button" onClick={() => navigate(`/work/${second.id}`)}>Next case study</button>;
+  }
+  render(
+    <MemoryRouter initialEntries={[`/work/${first.id}`]}>
+      <GoToSecond />
+      <Routes>
+        <Route path="/work/:id" element={<DesignDetails />} />
+      </Routes>
+    </MemoryRouter>
+  );
+  fireEvent.click(screen.getByRole('button', { name: `View larger: ${first.title}` }));
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Next case study' }));
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(second.title);
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
 
 test('old /designs/:id links still open the work page', () => {
