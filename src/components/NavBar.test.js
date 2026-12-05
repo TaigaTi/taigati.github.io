@@ -1,0 +1,49 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import NavBar from './NavBar';
+
+const renderNavBar = () => render(<MemoryRouter><NavBar path="/" /></MemoryRouter>);
+
+// The open drawer is a modal, so the page behind it, menu button included, is aria-hidden.
+const menuButton = () => screen.getByRole('button', { name: 'Open menu', hidden: true });
+
+const openMenu = () => {
+  menuButton().focus();
+  fireEvent.click(menuButton());
+};
+
+test('the menu button says whether the menu is open', () => {
+  renderNavBar();
+  expect(menuButton()).toHaveAttribute('aria-expanded', 'false');
+  expect(menuButton()).toHaveAttribute('aria-controls', 'drawer');
+  openMenu();
+  expect(menuButton()).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('tabbing through the open menu keeps it open', () => {
+  renderNavBar();
+  openMenu();
+  const menuLinks = screen.getAllByRole('link');
+  for (const link of menuLinks) {
+    link.focus();
+    userEvent.tab();
+  }
+  expect(menuButton()).toHaveAttribute('aria-expanded', 'true');
+  expect(screen.getAllByRole('link')).toEqual(menuLinks);
+});
+
+test('choosing a link closes the menu', () => {
+  renderNavBar();
+  openMenu();
+  fireEvent.click(screen.getByRole('link', { name: 'Awards' }));
+  expect(menuButton()).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('Escape closes the menu and returns focus to the menu button', async () => {
+  renderNavBar();
+  openMenu();
+  fireEvent.keyDown(screen.getByRole('link', { name: 'Home' }), { key: 'Escape' });
+  expect(menuButton()).toHaveAttribute('aria-expanded', 'false');
+  await waitFor(() => expect(menuButton()).toHaveFocus());
+});
