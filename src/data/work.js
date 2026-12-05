@@ -38,7 +38,7 @@ const work = [
                 {
                     title: "Process",
                     paragraphs: [
-                        "I started by building Claude Code skills for my own career, one for each part of it. A work log keeps dated, linked records of what I ship and learn. That log feeds a resume updater, a story bank for application answers, interview prep and a portfolio writer. Other skills look for jobs, plan what to learn next, and draft messages and LinkedIn posts in my own voice, learning from my edits. Anything that sends or submits shows me a draft first.",
+                        "I started by building Claude Code skills for my own career, one for each part of it. A work log keeps dated, linked records of what I ship and learn. That log feeds a resume updater, a story bank for application answers, interview prep and a portfolio writer. Other skills look for jobs, plan what to learn next and help me weigh up offers. Anything that sends or submits shows me a draft first.",
                         "Colleagues wanted to use them too, but my versions were full of my own details. To share them, I took out everything personal and gave each skill a short setup on first use. The job search skill reads your resume and asks what kind of roles you want. The work log skill asks where your log should live, whether that's a Markdown file, a doc or an app. Answers are saved outside the repo, so pulling an update never overwrites them and nobody's details get shared by accident.",
                     ],
                     image: "assets/designs/claude-career-skills/claude-career-skills-first-run.webp",
