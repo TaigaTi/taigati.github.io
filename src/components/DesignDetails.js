@@ -1,5 +1,5 @@
 import { useRef, useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useParams } from "react-router-dom"
 import work from "../data/work"
 import Error from "./Error"
 import ImageLightbox from "./ImageLightbox"
@@ -12,8 +12,8 @@ const prefersReducedMotion = () =>
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 function DesignDetails() {
-    const id = parseInt(window.location.href.split("/").pop())
-    const design = work.find((item) => item.id === id)
+    const { id } = useParams()
+    const design = work.find((item) => item.id === Number(id))
 
     if (!design) {
         return <Error />

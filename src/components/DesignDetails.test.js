@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import DesignDetails from './DesignDetails';
 import App from '../App';
 import work from '../data/work';
@@ -15,9 +15,18 @@ window.matchMedia = () => ({ matches: false });
 const projects = work.filter((item) => item.type === 'project');
 const designs = work.filter((item) => item.type === 'design');
 
+function renderAt(path) {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <Routes>
+        <Route path="/work/:id" element={<DesignDetails />} />
+      </Routes>
+    </MemoryRouter>
+  );
+}
+
 function renderPage(item) {
-  window.history.pushState({}, '', `/#/work/${item.id}`);
-  render(<MemoryRouter><DesignDetails /></MemoryRouter>);
+  renderAt(`/work/${item.id}`);
 }
 
 function fact(label) {
@@ -120,9 +129,8 @@ test('case studies with a story repeat their links at the end', () => {
   expect(screen.getAllByRole('link', { name: `${link.label} (opens in a new tab)` })).toHaveLength(2);
 });
 
-test.each(['999', 'not-a-number', ''])('an unknown id ("%s") shows the 404 page', (id) => {
-  window.history.pushState({}, '', `/#/work/${id}`);
-  render(<MemoryRouter><DesignDetails /></MemoryRouter>);
+test.each(['999', 'not-a-number', '9abc'])('an unknown id ("%s") shows the 404 page', (id) => {
+  renderAt(`/work/${id}`);
   expect(screen.getByRole('heading', { name: '404' })).toBeInTheDocument();
   expect(screen.queryByRole('article')).not.toBeInTheDocument();
 });
@@ -132,4 +140,27 @@ test('old /designs/:id links still open the work page', () => {
   window.history.pushState({}, '', `/#/designs/${item.id}`);
   render(<App />);
   expect(within(screen.getByRole('article')).getByRole('heading', { level: 1 })).toHaveTextContent(item.title);
+});
+
+function articleTitleAt(url) {
+  window.history.pushState({}, '', url);
+  render(<App />);
+  return within(screen.getByRole('article')).getByRole('heading', { level: 1 });
+}
+
+test('a work link opens the right page', () => {
+  const [item] = projects;
+  expect(articleTitleAt(`/#/work/${item.id}`)).toHaveTextContent(item.title);
+});
+
+test('a work link with a trailing slash opens the right page', () => {
+  const [item] = projects;
+  expect(articleTitleAt(`/#/work/${item.id}/`)).toHaveTextContent(item.title);
+});
+
+test('an unknown work link shows the 404 page', () => {
+  window.history.pushState({}, '', '/#/work/999');
+  render(<App />);
+  expect(screen.getByRole('heading', { name: '404' })).toBeInTheDocument();
+  expect(screen.queryByRole('article')).not.toBeInTheDocument();
 });
