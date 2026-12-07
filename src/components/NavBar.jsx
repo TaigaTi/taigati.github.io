@@ -48,7 +48,7 @@ function NavBar(path) {
         <nav className="flex justify-between items-center p-4 mx-4">
             <h1>
                 <Link to="/" className="hover:text-[#d4c3eb] ease-in-out duration-300"
-                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                    onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>
                     Tarika Birch
                 </Link>
             </h1>

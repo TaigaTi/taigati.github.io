@@ -40,7 +40,6 @@
   top: -10%;
   left: 58%;
   width: 130px;
-  animation: artist-cursor 5s cubic-bezier(0.42, 0, 0.58, 1) infinite;
 }
 
 @keyframes artist-cursor {
@@ -58,7 +57,6 @@
   top: 0%;
   left: 34%;
   width: 130px;
-  animation: designer-cursor 5s cubic-bezier(0.42, 0, 0.58, 1) infinite;
 }
 
 @keyframes designer-cursor {
@@ -75,7 +73,20 @@
   top: -10%;
   left: 55%;
   width: 130px;
-  animation: developer-cursor 5.8s cubic-bezier(0.32, 0, 0.8, 1) infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .artist-cursor {
+    animation: artist-cursor 5s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  }
+
+  .designer-cursor {
+    animation: designer-cursor 5s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  }
+
+  .developer-cursor {
+    animation: developer-cursor 5.8s cubic-bezier(0.32, 0, 0.8, 1) infinite;
+  }
 }
 
 @keyframes developer-cursor {
@@ -109,7 +120,12 @@
 
 .about-card-link:hover {
   background-color: #4d2f697a;
-  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-card-link:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .about-card-link:focus-visible {
