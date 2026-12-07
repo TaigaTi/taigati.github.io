@@ -31,6 +31,7 @@ test('cards and buttons stay put on hover', async ({ page }) => {
   ]) {
     await target.scrollIntoViewIfNeeded();
     await target.hover();
+    expect(await target.evaluate((element) => element.matches(':hover'))).toBe(true);
     await expect(target).toHaveCSS('transform', 'none');
   }
 });
