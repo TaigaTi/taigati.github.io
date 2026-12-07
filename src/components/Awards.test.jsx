@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import Awards from './Awards';
@@ -81,4 +81,14 @@ test('no matches shows an empty state, and Clear filters brings everything back'
   userEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
   await waitFor(() => expect(shownCount()).toBe(awards.length));
   expect(screen.getByLabelText('Search awards and certificates')).toHaveValue('');
+});
+
+// Safari doesn't focus a button on click or tap.
+test('closing a certificate returns focus to its card when a click opened it without focusing it', async () => {
+  renderAt();
+  const withImage = awards.find((award) => award.image);
+  const [card] = screen.getAllByRole('button', { name: new RegExp(withImage.title) });
+  fireEvent.click(card);
+  fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+  await waitFor(() => expect(card).toHaveFocus());
 });

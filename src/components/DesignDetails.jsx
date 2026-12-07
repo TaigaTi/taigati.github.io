@@ -164,7 +164,11 @@ function ZoomableImage({ src, alt, loading, className = "", buttonClassName = ""
             <button
                 type="button"
                 className={`zoomable ${buttonClassName}`}
-                onClick={() => setOpen(true)}
+                onClick={(event) => {
+                    // Safari doesn't focus a button on click, and the lightbox returns focus to whatever had it when it opened.
+                    event.currentTarget.focus()
+                    setOpen(true)
+                }}
                 aria-label={`View larger: ${alt}`}
             >
                 <img src={src} alt="" loading={loading} decoding="async" className={className} />
@@ -256,6 +260,7 @@ function Gallery({ images, title, className = "", swiperClassName = "" }) {
                             onClick={(event) => {
                                 // detail is 0 for keyboard activation, which always opens.
                                 if (event.detail === 0 || pressedActiveSlide.current) {
+                                    event.currentTarget.focus()
                                     setLightboxIndex(index)
                                 }
                             }}
