@@ -50,3 +50,17 @@ test('the open menu announces "Software Engineer" once', () => {
   expect(screen.getByRole('heading', { name: 'Software Engineer' })).toBeInTheDocument();
   expect(screen.queryByRole('img', { name: 'Software Engineer' })).not.toBeInTheDocument();
 });
+
+test('the logo jumps to the top instead of scrolling when reduced motion is on', () => {
+  vi.stubGlobal('matchMedia', (query) => ({
+    matches: query === '(prefers-reduced-motion: reduce)',
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+  renderNavBar();
+  fireEvent.click(screen.getByRole('link', { name: 'Tarika Birch' }));
+  expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: 'auto' });
+  vi.unstubAllGlobals();
+});

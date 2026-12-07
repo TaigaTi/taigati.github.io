@@ -34,3 +34,14 @@ test('cards and buttons stay put on hover', async ({ page }) => {
     await expect(target).toHaveCSS('transform', 'none');
   }
 });
+
+test('experience cards open and close without sliding', async ({ page }) => {
+  await expect(page.locator('.experience-chevron').first()).toHaveCSS('transition-duration', '0s');
+  await expect(page.locator('.experience-details').first()).toHaveCSS('transition-duration', '0s');
+});
+
+test('the mobile menu opens without sliding in', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(page.locator('.MuiDrawer-paper')).toHaveCSS('transition-duration', '0s');
+});
