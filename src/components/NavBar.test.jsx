@@ -2,6 +2,8 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import NavBar from './NavBar';
 
+afterEach(() => vi.unstubAllGlobals());
+
 const renderNavBar = (path = '/') => render(<MemoryRouter><NavBar path={path} /></MemoryRouter>);
 
 // The open drawer is a modal, so the page behind it, menu button included, is aria-hidden.
@@ -60,4 +62,17 @@ test('the current page link is marked aria-current on desktop and in the menu', 
   openMenu();
   const menuLink = screen.getAllByRole('link', { name: 'My Work', hidden: true }).find((link) => link !== desktopLink);
   expect(menuLink).toHaveAttribute('aria-current', 'page');
+});
+
+test('the logo jumps to the top instead of scrolling when reduced motion is on', () => {
+  vi.stubGlobal('matchMedia', (query) => ({
+    matches: query === '(prefers-reduced-motion: reduce)',
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+  renderNavBar();
+  fireEvent.click(screen.getByRole('link', { name: 'Tarika Birch' }));
+  expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: 'auto' });
 });

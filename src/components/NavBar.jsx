@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom"
-import { Drawer } from "@mui/material"
+import { Drawer, useMediaQuery } from "@mui/material"
 import { useState } from "react"
 import { Box } from '@mui/material'
 import '../styles/NavBar.css'
 
 function NavBar(path) {
     const [open, setOpen] = useState(false)
+    const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
 
     function checkActiveLink(linkPath) {
         const current = path['path']
@@ -57,7 +58,7 @@ function NavBar(path) {
                 Skip to content
             </a>
             <Link to="/" className="hover:text-[#d4c3eb] ease-in-out duration-300"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                onClick={() => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })}>
                 Tarika Birch
             </Link>
             <ul className="hidden md:flex gap-6">
@@ -75,7 +76,7 @@ function NavBar(path) {
                 <button onClick={toggleDrawer(true)} aria-label="Open menu" aria-expanded={open} aria-controls="drawer">
                     <i className="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
-                <Drawer open={open} onClose={toggleDrawer(false)}>
+                <Drawer open={open} onClose={toggleDrawer(false)} transitionDuration={reduceMotion ? 0 : undefined}>
                     <Box id="drawer"
                         className="flex flex-col items-center justify-between w-[300px] p-8"
                         onClick={toggleDrawer(false)}>

@@ -24,6 +24,15 @@ body {
   }
 }
 
+/* AOS hides [data-aos] content until it animates, so show it outright instead. */
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 .App-header {
   background-color: #282c34;
   min-height: 100vh;

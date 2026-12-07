@@ -27,7 +27,7 @@ function Home() {
                     <h1 className='text-5xl md:text-6xl mb-1'>Tarika Birch</h1>
                     <img className="frontend" src="software-engineer.png" alt="Software Engineer" width={1124} height={157} />
 
-                    <a className="text-lg resume-button rounded mt-5 px-6 py-1 flex gap-2 items-center hover:scale-105 ease-in"
+                    <a className="text-lg resume-button rounded mt-5 px-6 py-1 flex gap-2 items-center motion-safe:hover:scale-105 ease-in"
                         download="Tarika_Birch-Resume.pdf" href="assets/Tarika_Birch-Resume.pdf">
                         <i className="fa-regular fa-circle-down mr-1"></i>
                         <p>Resume</p>
