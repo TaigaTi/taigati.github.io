@@ -15,7 +15,7 @@ function renderAt(url = '/awards') {
 
 const shownCount = () => Number(screen.getByText(/of \d+ shown/).textContent.split(' ')[0]);
 const cardTitles = (container, section) =>
-  [...container.querySelectorAll(`#${section} .award-info h1`)].map((title) => title.textContent);
+  [...container.querySelectorAll(`#${section} .award-info h3`)].map((title) => title.textContent);
 const titlesOf = (items) => items.map((award) => award.title);
 const ofType = (type) => awards.filter((award) => award.type === type);
 

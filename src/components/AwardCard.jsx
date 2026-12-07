@@ -31,8 +31,8 @@ function AwardCard({ id }) {
                 ? <img loading="lazy" src={issuerLogo} alt="" className='award-issuer-logo' onError={() => setLogoFailed(true)} />
                 : <img loading="lazy" src={isCertificate ? "assets/certificate.png" : "assets/award.png"} alt="" className='w-20 h-20' />}
             <div className="award-info text-center md:text-start w-full">
-                <h1 className="lg:text-lg">{award.title}</h1>
-                <h2 className="opacity-60">{award.issuer}</h2>
+                <h3 className="lg:text-lg">{award.title}</h3>
+                <p className="opacity-60">{award.issuer}</p>
                 {award.issued && <p className="opacity-60 text-sm">Issued: {award.issued}</p>}
                 {(award.image || award.url) && (
                     <p className="award-action text-sm mt-2">

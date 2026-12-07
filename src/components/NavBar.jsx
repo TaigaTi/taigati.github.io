@@ -44,19 +44,28 @@ function NavBar(path) {
         setOpen(open)
     };
 
+    // HashRouter would treat "#main" as a route, so move focus instead of following the link.
+    function skipToMain(event) {
+        event.preventDefault()
+        document.getElementById('main').focus()
+    }
+
     return (
         <nav className="flex justify-between items-center p-4 mx-4">
-            <h1>
-                <Link to="/" className="hover:text-[#d4c3eb] ease-in-out duration-300"
-                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-                    Tarika Birch
-                </Link>
-            </h1>
+            <a href="#main" onClick={skipToMain}
+                className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded focus:bg-[#24083d]">
+                Skip to content
+            </a>
+            <Link to="/" className="hover:text-[#d4c3eb] ease-in-out duration-300"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                Tarika Birch
+            </Link>
             <ul className="hidden md:flex gap-6">
                 {links.map((link) => {
                     return (
                         <li key={link.id} className={checkActiveLink(link.url) ? 'active w-[80px]' : 'w-[80px]'}>
-                            <Link className="hover:text-[#d4c3eb] ease-in-out duration-300" to={link.url}>{link.text}</Link>
+                            <Link className="hover:text-[#d4c3eb] ease-in-out duration-300" to={link.url}
+                                aria-current={checkActiveLink(link.url) ? 'page' : undefined}>{link.text}</Link>
                         </li>
                     )
                 })}
@@ -75,8 +84,8 @@ function NavBar(path) {
                                 <div className="flex items-center gap-4">
                                     <img src="technicallyti-thumb.webp" alt="" width={50} height={50} className="rounded-full pb-1" />
                                     <div>
-                                        <h1 className="text-xl">Tarika Birch</h1>
-                                        <h2 className="text-sm opacity-60">Software Engineer</h2>
+                                        <p className="text-xl">Tarika Birch</p>
+                                        <p className="text-sm opacity-60">Software Engineer</p>
                                     </div>
                                 </div>
                                 <div id="drawer-divider"></div>
@@ -85,7 +94,8 @@ function NavBar(path) {
                                 {links.map((link) => {
                                     return (
                                         <Link key={link.id} className="flex gap-4 items-center"
-                                            to={link.url}>
+                                            to={link.url}
+                                            aria-current={checkActiveLink(link.url) ? 'page' : undefined}>
                                             <i className={link.icon + ' fa-solid'} aria-hidden="true"></i>
                                             {link.text}
                                         </Link>

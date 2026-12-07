@@ -19,19 +19,24 @@ function App() {
       <div className='App font-montserrat'>
         <ScrollToTop />
         <NavBarWrapper />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<Navigate to="/" replace />} />
-          <Route path="/work" element={<Work />} />
-          <Route path="/work/:id" element={<DesignDetails />} />
-          {/* Old links from before Projects and Designs were combined. */}
-          <Route path="/projects" element={<Navigate to="/work?filter=engineering" replace />} />
-          <Route path="/designs" element={<Navigate to="/work?filter=design" replace />} />
-          <Route path="/designs/:id" element={<DesignDetails />} />
-          <Route path="/awards" element={<Awards />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<Error />} />
-        </Routes>
+        <main id="main" tabIndex={-1} className="outline-none">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<Navigate to="/" replace />} />
+            <Route path="/work" element={<Work />} />
+            <Route path="/work/:id" element={<DesignDetails />} />
+            {/* Old links from before Projects and Designs were combined. */}
+            <Route path="/projects" element={<Navigate to="/work?filter=engineering" replace />} />
+            <Route path="/designs" element={<Navigate to="/work?filter=design" replace />} />
+            <Route path="/designs/:id" element={<DesignDetails />} />
+            <Route path="/awards" element={<Awards />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<Error />} />
+          </Routes>
+        </main>
+        <footer className="p-10">
+          <p>Made with <i className="fa-regular fa-heart" aria-hidden="true"></i><span className="sr-only">love</span> by Tarika Birch</p>
+        </footer>
       </div>
     </HashRouter>
   );
