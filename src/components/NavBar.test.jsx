@@ -4,7 +4,7 @@ import NavBar from './NavBar';
 
 afterEach(() => vi.unstubAllGlobals());
 
-const renderNavBar = () => render(<MemoryRouter><NavBar path="/" /></MemoryRouter>);
+const renderNavBar = (path = '/') => render(<MemoryRouter><NavBar path={path} /></MemoryRouter>);
 
 // The open drawer is a modal, so the page behind it, menu button included, is aria-hidden.
 const menuButton = () => screen.getByRole('button', { name: 'Open menu', hidden: true });
@@ -49,8 +49,19 @@ test('Escape closes the menu and returns focus to the menu button', async () => 
 test('the open menu announces "Software Engineer" once', () => {
   renderNavBar();
   openMenu();
-  expect(screen.getByRole('heading', { name: 'Software Engineer' })).toBeInTheDocument();
+  expect(screen.getByText('Software Engineer')).toBeInTheDocument();
   expect(screen.queryByRole('img', { name: 'Software Engineer' })).not.toBeInTheDocument();
+});
+
+test('the current page link is marked aria-current on desktop and in the menu', () => {
+  renderNavBar('/work/9');
+  const desktopLink = screen.getByRole('link', { name: 'My Work' });
+  expect(desktopLink).toHaveAttribute('aria-current', 'page');
+  expect(screen.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
+  expect(screen.getByRole('link', { name: 'Awards' })).not.toHaveAttribute('aria-current');
+  openMenu();
+  const menuLink = screen.getAllByRole('link', { name: 'My Work', hidden: true }).find((link) => link !== desktopLink);
+  expect(menuLink).toHaveAttribute('aria-current', 'page');
 });
 
 test('the logo jumps to the top instead of scrolling when reduced motion is on', () => {

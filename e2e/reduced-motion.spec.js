@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 // playwright.config.js runs every test with reducedMotion: 'reduce'.
 test.beforeEach(async ({ page }) => {
   await page.goto('/#/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Who Am I?', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Tarika Birch', exact: true })).toBeVisible();
 });
 
 test('home page content shows without scrolling to it first', async ({ page }) => {

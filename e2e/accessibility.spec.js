@@ -4,7 +4,7 @@ const work = require('../src/data/work').default;
 
 // Each route with a heading that only shows once that page has rendered, so a blank or wrong page can't pass.
 const routes = [
-  ['/', 'Who Am I?'],
+  ['/', 'Tarika Birch'],
   ['/work', 'My Work'],
   ['/work?filter=case-studies', 'My Work'],
   ['/awards', 'Awards & Certificates'],
@@ -18,6 +18,13 @@ for (const [route, heading] of routes) {
     await page.goto(`/#${route}`);
     await expect(page.getByRole('heading', { level: 1, name: heading, exact: true })).toBeVisible();
     await page.waitForLoadState('networkidle');
+
+    await expect(page.getByRole('main')).toHaveCount(1);
+    const levels = await page.locator('h1, h2, h3, h4, h5, h6').evaluateAll((headings) => headings.map((h) => Number(h.tagName[1])));
+    expect(levels.filter((level) => level === 1)).toHaveLength(1);
+    const skipped = levels.filter((level, i) => i > 0 && level > levels[i - 1] + 1);
+    expect(skipped, `heading levels in order: ${levels.join(', ')}`).toEqual([]);
+
     // AOS content is only visible without scrolling because playwright.config.js sets reducedMotion: 'reduce'.
 
     const results = await new AxeBuilder({ page })

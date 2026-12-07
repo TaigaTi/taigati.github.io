@@ -12,3 +12,11 @@ test.each(work.map((item) => [item.type, item.title, item]))(
     expect(card).not.toHaveAttribute('target');
   }
 );
+
+test('the title is an h2 by default and can be another heading level', () => {
+  const { unmount } = render(<MemoryRouter><WorkCard item={work[0]} /></MemoryRouter>);
+  expect(screen.getByRole('heading', { level: 2, name: work[0].title })).toBeInTheDocument();
+  unmount();
+  render(<MemoryRouter><WorkCard item={work[0]} headingLevel="h3" /></MemoryRouter>);
+  expect(screen.getByRole('heading', { level: 3, name: work[0].title })).toBeInTheDocument();
+});

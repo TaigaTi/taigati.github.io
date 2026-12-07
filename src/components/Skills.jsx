@@ -42,14 +42,14 @@ function Skills() {
                 data-aos="fade-right"
                 data-aos-duration="800"
                 data-aos-easing="ease-in-out">
-                <h1 className='text-2xl pb-6'>Tech Skills</h1>
+                <h3 className='text-2xl pb-6'>Tech Skills</h3>
                 <SkillGrid items={techSkills} className="tech-skills-logos grid-cols-4" />
             </div>
             <div className='design-tools flex flex-col items-center'
                 data-aos="fade-left"
                 data-aos-duration="800"
                 data-aos-easing="ease-in-out">
-                <h1 className='text-2xl pb-6'>Design Tools</h1>
+                <h3 className='text-2xl pb-6'>Design Tools</h3>
                 <SkillGrid items={designTools} className="design-tools-logos grid-cols-3" />
             </div>
         </div>

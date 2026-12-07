@@ -41,7 +41,7 @@ function Home() {
 
             <section id="tools" className="min-h-[80vh] pt-6 min-w-full flex flex-col items-center">
                 <div className="container flex flex-col items-center justify-center gap-2">
-                    <h1 className='text-2xl md:text-4xl'>Bringing Ideas To Life</h1>
+                    <h2 className='text-2xl md:text-4xl'>Bringing Ideas To Life</h2>
 
                     <Skills />
                 </div>
@@ -49,7 +49,7 @@ function Home() {
 
             <section id="experience-about" className="p-6">
                 <div className="container">
-                    <h1 className='text-2xl md:text-4xl'>Who Am I?</h1>
+                    <h2 className='text-2xl md:text-4xl'>Who Am I?</h2>
                     <div className="who-am-i flex flex-col items-center justify-center gap-4 mt-6">
                     <img
                         className="profile-photo"
@@ -103,7 +103,7 @@ function Home() {
 
             <section id="experience" className="my-10 py-10">
                 <div id="experience-jobs" className='mt-10 md:mt-0'>
-                    <h1 className="text-2xl">Education</h1>
+                    <h2 className="text-2xl">Education</h2>
 
                     <div className="experience-container flex flex-col gap-4 mt-4 p-2 pb-10">
                         {education.map((entry) => (
@@ -120,7 +120,7 @@ function Home() {
                         ))}
                     </div>
 
-                    <h1 className="text-2xl">Experience</h1>
+                    <h2 className="text-2xl">Experience</h2>
 
                     <div data-aos="fade-up"
                         data-aos-duration="700"
@@ -148,13 +148,13 @@ function Home() {
 
             <section id="projects" className='w-full p-2 md:p-10'>
                 <div className='flex justify-between px-8'>
-                    <h1 className="text-2xl">Latest Projects</h1>
+                    <h2 className="text-2xl">Latest Projects</h2>
                     <Link to='/work' className='hover:text-purple-300 ease-in duration-200'>View All</Link>
                 </div>
 
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-4 p-6'>
                     {latestWork.slice(0, 3).map((item) => (
-                        <WorkCard key={item.id} item={item} />
+                        <WorkCard key={item.id} item={item} headingLevel="h3" />
                     ))}
                 </div>
 
@@ -162,7 +162,7 @@ function Home() {
 
             <section id="awards" className='w-full p-10 px-2 md:p-10 my-12 md:my-0'>
                 <div className='flex justify-between px-8'>
-                    <h1 className="text-2xl">Awards</h1>
+                    <h2 className="text-2xl">Awards</h2>
                     <Link to="/awards?type=award" className='hover:text-purple-300 ease-in duration-200'>View All</Link>
                 </div>
 
@@ -176,7 +176,7 @@ function Home() {
 
             <section id="certificates" className='w-full p-2 md:p-10'>
                 <div className='flex justify-between px-8'>
-                    <h1 className="text-2xl">Certificates</h1>
+                    <h2 className="text-2xl">Certificates</h2>
                     <Link to="/awards?type=certificate" className='hover:text-purple-300 ease-in duration-200'>View All</Link>
                 </div>
 
@@ -201,10 +201,6 @@ function Home() {
                     className='h-full flex justify-center items-center'>
                     <img src="software-engineer.png" alt='Software Engineer' className='frontend-footer' width={1124} height={157} loading="lazy" />
                 </div>
-            </section>
-
-            <section className='p-10'>
-                <p>Made with <i className="fa-regular fa-heart"></i> by Tarika Birch</p>
             </section>
         </div>
     )
