@@ -55,6 +55,7 @@ test('the current page link is marked aria-current on desktop and in the menu', 
   renderNavBar('/work/9');
   const desktopLink = screen.getByRole('link', { name: 'My Work' });
   expect(desktopLink).toHaveAttribute('aria-current', 'page');
+  expect(screen.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
   expect(screen.getByRole('link', { name: 'Awards' })).not.toHaveAttribute('aria-current');
   openMenu();
   const menuLink = screen.getAllByRole('link', { name: 'My Work', hidden: true }).find((link) => link !== desktopLink);

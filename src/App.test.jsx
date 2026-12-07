@@ -1,6 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
 
+afterEach(() => {
+  window.location.hash = '';
+});
+
 test('renders the home page with name and main sections', () => {
   render(<App />);
   expect(screen.getAllByText('Tarika Birch').length).toBeGreaterThan(0);
