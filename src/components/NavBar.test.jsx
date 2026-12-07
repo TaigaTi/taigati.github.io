@@ -2,6 +2,8 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import NavBar from './NavBar';
 
+afterEach(() => vi.unstubAllGlobals());
+
 const renderNavBar = () => render(<MemoryRouter><NavBar path="/" /></MemoryRouter>);
 
 // The open drawer is a modal, so the page behind it, menu button included, is aria-hidden.
@@ -49,4 +51,17 @@ test('the open menu announces "Software Engineer" once', () => {
   openMenu();
   expect(screen.getByRole('heading', { name: 'Software Engineer' })).toBeInTheDocument();
   expect(screen.queryByRole('img', { name: 'Software Engineer' })).not.toBeInTheDocument();
+});
+
+test('the logo jumps to the top instead of scrolling when reduced motion is on', () => {
+  vi.stubGlobal('matchMedia', (query) => ({
+    matches: query === '(prefers-reduced-motion: reduce)',
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+  renderNavBar();
+  fireEvent.click(screen.getByRole('link', { name: 'Tarika Birch' }));
+  expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: 'auto' });
 });

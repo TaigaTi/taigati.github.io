@@ -18,8 +18,7 @@ for (const [route, heading] of routes) {
     await page.goto(`/#${route}`);
     await expect(page.getByRole('heading', { level: 1, name: heading, exact: true })).toBeVisible();
     await page.waitForLoadState('networkidle');
-    // AOS keeps below-the-fold content at opacity 0 until it's scrolled to, and axe skips invisible text.
-    await page.addStyleTag({ content: '[data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }' });
+    // AOS content is only visible without scrolling because playwright.config.js sets reducedMotion: 'reduce'.
 
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

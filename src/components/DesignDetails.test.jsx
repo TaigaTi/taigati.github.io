@@ -4,8 +4,8 @@ import DesignDetails from './DesignDetails';
 import App from '../App';
 import work from '../data/work';
 
-// jsdom has no matchMedia, which the gallery reads for reduced motion.
-window.matchMedia = () => ({ matches: false });
+// jsdom has no matchMedia, which the gallery and the NavBar read for reduced motion.
+window.matchMedia = () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} });
 
 const projects = work.filter((item) => item.type === 'project');
 const designs = work.filter((item) => item.type === 'design');
