@@ -78,8 +78,7 @@ function NavBar(path) {
                 </button>
                 <Drawer open={open} onClose={toggleDrawer(false)} transitionDuration={reduceMotion ? 0 : undefined}>
                     <Box id="drawer"
-                        className="flex flex-col items-center justify-between w-[300px] p-8"
-                        onClick={toggleDrawer(false)}>
+                        className="flex flex-col items-center justify-between w-[300px] p-8">
                         <div className="w-full">
                             <div className="pb-6 flex flex-col items-start">
                                 <div className="flex items-center gap-4">
@@ -96,6 +95,7 @@ function NavBar(path) {
                                     return (
                                         <Link key={link.id} className="flex gap-4 items-center"
                                             to={link.url}
+                                            onClick={toggleDrawer(false)}
                                             aria-current={checkActiveLink(link.url) ? 'page' : undefined}>
                                             <i className={link.icon + ' fa-solid'} aria-hidden="true"></i>
                                             {link.text}

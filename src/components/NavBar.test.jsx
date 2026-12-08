@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import NavBar from './NavBar';
 
@@ -36,6 +36,19 @@ test('choosing a link closes the menu', () => {
   openMenu();
   fireEvent.click(screen.getByRole('link', { name: 'Awards' }));
   expect(menuButton()).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('tapping inside the menu but not on a link keeps it open', () => {
+  renderNavBar();
+  openMenu();
+  const drawer = document.getElementById('drawer');
+  const name = within(drawer).getByText('Tarika Birch');
+  const subtitle = within(drawer).getByText('Software Engineer');
+  const bottomImage = drawer.querySelector('img[src="software-engineer.png"]');
+  for (const target of [name, subtitle, bottomImage, drawer]) {
+    fireEvent.click(target);
+    expect(menuButton()).toHaveAttribute('aria-expanded', 'true');
+  }
 });
 
 test('Escape closes the menu and returns focus to the menu button', async () => {
