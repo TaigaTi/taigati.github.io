@@ -41,20 +41,6 @@ function Home() {
 
             <div className='divider p-20'></div>
 
-            <section id="case-studies" className='w-full p-2 md:p-10'>
-                <div className='flex justify-between px-8'>
-                    <h2 className="text-2xl">Case Studies</h2>
-                    <Link to='/work?filter=case-studies' className='hover:text-purple-300 ease-in duration-200'>View All</Link>
-                </div>
-
-                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-4 p-6'>
-                    {latestCaseStudies.map((item) => (
-                        <WorkCard key={item.id} item={item} headingLevel="h3" />
-                    ))}
-                </div>
-
-            </section>
-
             <section id="about" className="p-6">
                 <div className="container">
                     <h2 className='text-2xl md:text-4xl'>Who Am I?</h2>
@@ -107,6 +93,20 @@ function Home() {
                     </div>
                     </div>
                 </div>
+            </section>
+
+            <section id="case-studies" className='w-full p-2 md:p-10'>
+                <div className='flex justify-between px-8'>
+                    <h2 className="text-2xl">Case Studies</h2>
+                    <Link to='/work?filter=case-studies' className='hover:text-purple-300 ease-in duration-200'>View All</Link>
+                </div>
+
+                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-4 p-6'>
+                    {latestCaseStudies.map((item) => (
+                        <WorkCard key={item.id} item={item} headingLevel="h3" />
+                    ))}
+                </div>
+
             </section>
 
             <section id="experience" className="mt-10 pt-10">

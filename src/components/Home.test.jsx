@@ -11,10 +11,10 @@ function renderHome() {
   );
 }
 
-test('case studies come straight after the hero, and experience comes before education', () => {
+test('who am i comes first, then case studies, and experience comes before education', () => {
   renderHome();
   const sections = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
-  expect(sections).toEqual(['Case Studies', 'Who Am I?', 'Experience', 'Education', 'Skills & Tools', 'Awards', 'Certificates']);
+  expect(sections).toEqual(['Who Am I?', 'Case Studies', 'Experience', 'Education', 'Skills & Tools', 'Awards', 'Certificates']);
 });
 
 test('the case studies section shows the three newest case studies and links to all of them', () => {
