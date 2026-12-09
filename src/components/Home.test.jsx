@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Home from './Home';
-import work from '../data/work';
+import { latestWork } from '../data/work';
 
 function renderHome() {
   render(
@@ -17,13 +17,12 @@ test('case studies come straight after the hero, and experience comes before edu
   expect(sections).toEqual(['Case Studies', 'Who Am I?', 'Experience', 'Education', 'Skills & Tools', 'Awards', 'Certificates']);
 });
 
-test('the case studies section shows only case studies and links to all of them', () => {
+test('the case studies section shows the three newest case studies and links to all of them', () => {
   renderHome();
   const section = screen.getByRole('heading', { level: 2, name: 'Case Studies' }).closest('section');
-  const caseStudyTitles = work.filter((item) => item.type === 'case-study').map((item) => item.title);
+  const newestCaseStudies = latestWork.filter((item) => item.type === 'case-study').slice(0, 3).map((item) => item.title);
 
   const shown = within(section).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent);
-  expect(shown).toHaveLength(3);
-  shown.forEach((title) => expect(caseStudyTitles).toContain(title));
+  expect(shown).toEqual(newestCaseStudies);
   expect(within(section).getByRole('link', { name: 'View All' })).toHaveAttribute('href', '/work?filter=case-studies');
 });
