@@ -85,20 +85,18 @@ function NavBar(path) {
                 <Drawer open={open} onClose={toggleDrawer(false)} transitionDuration={reduceMotion ? 0 : undefined}
                     PaperProps={{ role: 'dialog', 'aria-modal': true, 'aria-label': 'Menu' }}>
                     <Box id="drawer"
-                        className="flex flex-col items-center justify-between w-[300px] p-8">
+                        className="relative flex flex-col items-center justify-between w-[300px] p-8">
+                        <button type="button" id="drawer-close" className="absolute top-2 right-2" onClick={toggleDrawer(false)} aria-label="Close menu">
+                            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
                         <div className="w-full">
                             <div className="pb-6 flex flex-col items-start">
-                                <div className="flex w-full items-center justify-between gap-2">
-                                    <div className="flex items-center gap-4">
-                                        <img src="technicallyti-thumb.webp" alt="" width={50} height={50} className="rounded-full pb-1" />
-                                        <div>
-                                            <p className="text-xl">Tarika Birch</p>
-                                            <p className="text-sm opacity-60">Software Engineer</p>
-                                        </div>
+                                <div className="flex items-center gap-4">
+                                    <img src="technicallyti-thumb.webp" alt="" width={50} height={50} className="rounded-full pb-1" />
+                                    <div>
+                                        <p className="text-xl">Tarika Birch</p>
+                                        <p className="text-sm opacity-60">Software Engineer</p>
                                     </div>
-                                    <button type="button" id="drawer-close" className="-mr-3" onClick={toggleDrawer(false)} aria-label="Close menu">
-                                        <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-                                    </button>
                                 </div>
                                 <div id="drawer-divider"></div>
                             </div>
