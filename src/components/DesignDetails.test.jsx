@@ -154,6 +154,21 @@ test('moving to another case study in place closes the open lightbox', () => {
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
 
+// Safari doesn't focus a button on click or tap.
+test.each([
+  ['a single image', work.find((item) => !item.images)],
+  ['a gallery image', work.find((item) => item.images?.length > 1)],
+])('closing the lightbox on %s returns focus to the image when a click opened it without focusing it', (_kind, item) => {
+  HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  HTMLDialogElement.prototype.close = function () { this.open = false; };
+  renderPage(item);
+  const image = screen.getAllByRole('button', { name: /^View larger: / })[0];
+  fireEvent.click(image);
+  fireEvent.click(screen.getByRole('button', { name: 'Close image' }));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(image).toHaveFocus();
+});
+
 test('old /designs/:id links still open the work page', () => {
   const [item] = designs;
   window.history.pushState({}, '', `/#/designs/${item.id}`);

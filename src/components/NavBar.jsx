@@ -45,6 +45,12 @@ function NavBar(path) {
         setOpen(open)
     };
 
+    // Safari doesn't focus a button on click, and the drawer returns focus to whatever had it when it opened.
+    function openDrawer(event) {
+        event.currentTarget.focus()
+        setOpen(true)
+    }
+
     // HashRouter would treat "#main" as a route, so move focus instead of following the link.
     function skipToMain(event) {
         event.preventDefault()
@@ -73,7 +79,7 @@ function NavBar(path) {
             </ul>
 
             <div className="md:hidden">
-                <button onClick={toggleDrawer(true)} aria-label="Open menu" aria-expanded={open} aria-controls="drawer">
+                <button onClick={openDrawer} aria-label="Open menu" aria-expanded={open} aria-controls="drawer">
                     <i className="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
                 <Drawer open={open} onClose={toggleDrawer(false)} transitionDuration={reduceMotion ? 0 : undefined}>

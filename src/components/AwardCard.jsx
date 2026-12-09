@@ -49,7 +49,11 @@ function AwardCard({ id }) {
     if (award.image) {
         return (
             <>
-                <button type="button" className={`${cardClass} award-card-clickable w-full`} onClick={() => setOpen(true)}>
+                <button type="button" className={`${cardClass} award-card-clickable w-full`} onClick={(event) => {
+                    // Safari doesn't focus a button on click, and the dialog returns focus to whatever had it when it opened.
+                    event.currentTarget.focus()
+                    setOpen(true)
+                }}>
                     {content}
                 </button>
                 <Dialog

@@ -59,6 +59,14 @@ test('Escape closes the menu and returns focus to the menu button', async () => 
   await waitFor(() => expect(menuButton()).toHaveFocus());
 });
 
+// Safari doesn't focus a button on click or tap.
+test('Escape returns focus to the menu button when a click opened the menu without focusing it', async () => {
+  renderNavBar();
+  fireEvent.click(menuButton());
+  fireEvent.keyDown(screen.getByRole('link', { name: 'Home' }), { key: 'Escape' });
+  await waitFor(() => expect(menuButton()).toHaveFocus());
+});
+
 test('the open menu announces "Software Engineer" once', () => {
   renderNavBar();
   openMenu();
