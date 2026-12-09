@@ -67,6 +67,28 @@ test('Escape returns focus to the menu button when a click opened the menu witho
   await waitFor(() => expect(menuButton()).toHaveFocus());
 });
 
+test('the open menu is a dialog named Menu', () => {
+  renderNavBar();
+  openMenu();
+  expect(screen.getByRole('dialog', { name: 'Menu' })).toHaveAttribute('aria-modal', 'true');
+});
+
+test('the close button closes the menu and returns focus to the menu button', async () => {
+  renderNavBar();
+  openMenu();
+  fireEvent.click(screen.getByRole('button', { name: 'Close menu' }));
+  expect(menuButton()).toHaveAttribute('aria-expanded', 'false');
+  await waitFor(() => expect(menuButton()).toHaveFocus());
+});
+
+// Safari doesn't focus a button on click or tap.
+test('the close button returns focus to the menu button when a click opened the menu without focusing it', async () => {
+  renderNavBar();
+  fireEvent.click(menuButton());
+  fireEvent.click(screen.getByRole('button', { name: 'Close menu' }));
+  await waitFor(() => expect(menuButton()).toHaveFocus());
+});
+
 test('the open menu announces "Software Engineer" once', () => {
   renderNavBar();
   openMenu();

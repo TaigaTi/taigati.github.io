@@ -82,9 +82,13 @@ function NavBar(path) {
                 <button onClick={openDrawer} aria-label="Open menu" aria-expanded={open} aria-controls="drawer">
                     <i className="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
-                <Drawer open={open} onClose={toggleDrawer(false)} transitionDuration={reduceMotion ? 0 : undefined}>
+                <Drawer open={open} onClose={toggleDrawer(false)} transitionDuration={reduceMotion ? 0 : undefined}
+                    PaperProps={{ role: 'dialog', 'aria-modal': true, 'aria-label': 'Menu' }}>
                     <Box id="drawer"
-                        className="flex flex-col items-center justify-between w-[300px] p-8">
+                        className="relative flex flex-col items-center justify-between w-[300px] p-8">
+                        <button type="button" id="drawer-close" className="absolute top-2 right-2" onClick={toggleDrawer(false)} aria-label="Close menu">
+                            <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
                         <div className="w-full">
                             <div className="pb-6 flex flex-col items-start">
                                 <div className="flex items-center gap-4">
