@@ -14,10 +14,13 @@ module.exports = defineConfig({
   reporter: process.env.CI ? 'github' : 'list',
   use: {
     baseURL: 'http://localhost:4317',
-    ...devices['Desktop Chrome'],
     contextOptions: { reducedMotion: 'reduce' },
     trace: 'retain-on-failure',
   },
+  projects: [
+    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
+    { name: 'mobile', use: { ...devices['Pixel 7'] }, testMatch: 'accessibility.spec.js' },
+  ],
   webServer: {
     command: 'python3 -m http.server 4317 --directory build',
     url: 'http://localhost:4317',
