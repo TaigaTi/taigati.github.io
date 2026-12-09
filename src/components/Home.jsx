@@ -13,6 +13,8 @@ import education from '../data/education';
 import about from '../data/about';
 import { Link } from 'react-router-dom';
 
+const latestCaseStudies = latestWork.filter((item) => item.type === "case-study").slice(0, 3);
+
 function Home() {
     return (
         <div className='display flex flex-col items-center'>
@@ -39,15 +41,21 @@ function Home() {
 
             <div className='divider p-20'></div>
 
-            <section id="tools" className="min-h-[80vh] pt-6 min-w-full flex flex-col items-center">
-                <div className="container flex flex-col items-center justify-center gap-2">
-                    <h2 className='text-2xl md:text-4xl'>Bringing Ideas To Life</h2>
-
-                    <Skills />
+            <section id="case-studies" className='w-full p-2 md:p-10'>
+                <div className='flex justify-between px-8'>
+                    <h2 className="text-2xl">Case Studies</h2>
+                    <Link to='/work?filter=case-studies' className='hover:text-purple-300 ease-in duration-200'>View All</Link>
                 </div>
+
+                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-4 p-6'>
+                    {latestCaseStudies.map((item) => (
+                        <WorkCard key={item.id} item={item} headingLevel="h3" />
+                    ))}
+                </div>
+
             </section>
 
-            <section id="experience-about" className="p-6">
+            <section id="about" className="p-6">
                 <div className="container">
                     <h2 className='text-2xl md:text-4xl'>Who Am I?</h2>
                     <div className="who-am-i flex flex-col items-center justify-center gap-4 mt-6">
@@ -101,63 +109,57 @@ function Home() {
                 </div>
             </section>
 
-            <section id="experience" className="my-10 py-10">
-                <div id="experience-jobs" className='mt-10 md:mt-0'>
-                    <h2 className="text-2xl">Education</h2>
+            <section id="experience" className="mt-10 pt-10">
+                <h2 className="text-2xl">Experience</h2>
 
-                    <div className="experience-container flex flex-col gap-4 mt-4 p-2 pb-10">
-                        {education.map((entry) => (
+                <div data-aos="fade-up"
+                    data-aos-duration="700"
+                    data-aos-once="true"
+                    data-aos-easing="ease-in-out"
+                    className="experience-container flex flex-col gap-4 mt-4 p-2">
+                    {experience.map((experience, index) => {
+                        return (
                             <ExperienceCard
-                                key={`${entry.company}-${entry.title}`}
-                                title={entry.title}
-                                company={entry.company}
-                                startDate={entry.startDate}
-                                endDate={entry.endDate}
-                                location={entry.location}
-                                logo={entry.logo}
-                                highlights={entry.highlights}
+                                key={`${experience.company}-${experience.title}`}
+                                title={experience.title}
+                                company={experience.company}
+                                startDate={experience.startDate}
+                                endDate={experience.endDate}
+                                location={experience.location}
+                                logo={experience.logo}
+                                highlights={experience.highlights}
+                                defaultOpen={index === 0}
                             />
-                        ))}
-                    </div>
-
-                    <h2 className="text-2xl">Experience</h2>
-
-                    <div data-aos="fade-up"
-                        data-aos-duration="700"
-                        data-aos-once="true"
-                        data-aos-easing="ease-in-out"
-                        className="experience-container flex flex-col gap-4 mt-4 p-2">
-                        {experience.map((experience, index) => {
-                            return (
-                                <ExperienceCard
-                                    key={`${experience.company}-${experience.title}`}
-                                    title={experience.title}
-                                    company={experience.company}
-                                    startDate={experience.startDate}
-                                    endDate={experience.endDate}
-                                    location={experience.location}
-                                    logo={experience.logo}
-                                    highlights={experience.highlights}
-                                    defaultOpen={index === 0}
-                                />
-                            )
-                        })}
-                    </div>
+                        )
+                    })}
                 </div>
             </section>
 
-            <section id="projects" className='w-full p-2 md:p-10'>
-                <div className='flex justify-between px-8'>
-                    <h2 className="text-2xl">Latest Projects</h2>
-                    <Link to='/work' className='hover:text-purple-300 ease-in duration-200'>View All</Link>
-                </div>
+            <section id="education" className="mt-10 mb-10 pb-10">
+                <h2 className="text-2xl">Education</h2>
 
-                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-4 p-6'>
-                    {latestWork.slice(0, 3).map((item) => (
-                        <WorkCard key={item.id} item={item} headingLevel="h3" />
+                <div className="experience-container flex flex-col gap-4 mt-4 p-2">
+                    {education.map((entry) => (
+                        <ExperienceCard
+                            key={`${entry.company}-${entry.title}`}
+                            title={entry.title}
+                            company={entry.company}
+                            startDate={entry.startDate}
+                            endDate={entry.endDate}
+                            location={entry.location}
+                            logo={entry.logo}
+                            highlights={entry.highlights}
+                        />
                     ))}
                 </div>
+            </section>
 
+            <section id="skills" className="pt-6 min-w-full flex flex-col items-center">
+                <div className="container flex flex-col items-center justify-center gap-2">
+                    <h2 className='text-2xl md:text-4xl'>Skills & Tools</h2>
+
+                    <Skills />
+                </div>
             </section>
 
             <section id="awards" className='w-full p-10 px-2 md:p-10 my-12 md:my-0'>
