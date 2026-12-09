@@ -21,12 +21,20 @@ async function goTo(page, route, heading) {
 
 async function expectNoAxeViolations(page) {
   // Axe can't measure contrast on a gradient and reports it as incomplete, so swap each gradient
-  // (App.css, Error.css) for its lightest stop: the worst case for the site's light text.
-  await page.addStyleTag({ content: 'html, body { background: #240234 !important } .error { background: #5a0975 !important }' });
+  // (App.css, Error.css, ImageLightbox.css) for its lightest stop: the worst case for the site's light text.
+  await page.addStyleTag({
+    content: 'html, body { background: #240234 !important } .error { background: #5a0975 !important } .lightbox-toolbar { background: transparent !important }',
+  });
 
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();
+
+  const onGradient = results.incomplete
+    .filter(({ id }) => id === 'color-contrast')
+    .flatMap(({ nodes }) => nodes.filter((node) => node.any.some(({ data }) => data?.messageKey === 'bgGradient')))
+    .map((node) => node.target.join(' '));
+  expect(onGradient, 'text on a gradient the style above does not flatten').toEqual([]);
 
   const violations = results.violations.map(({ id, help, nodes }) => ({ id, help, targets: nodes.map((node) => node.target.join(' ')) }));
   expect(violations).toEqual([]);
